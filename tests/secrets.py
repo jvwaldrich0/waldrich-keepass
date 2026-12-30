@@ -2,7 +2,7 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
 """Looks for passwords where they must never be. It types in the real window, in an X server and a D-Bus of its own,
 with a sample vault, and then searches in what the program printed, said on D-Bus, wrote and shows to assistive tools.
-usage: secrets.py path/to/vitro-keepass"""
+usage: secrets.py path/to/waldrich-keepass"""
 import ctypes, os, re, shutil, signal, subprocess, sys, tempfile, time
 from pathlib import Path
 
@@ -13,7 +13,7 @@ if missing:
     sys.exit(77)
 
 MASTER, PASSWORD, NOTE, FIELD = "masterxq", "Canary-pw-7731", "Canary-note-7732", "Canary-field-7733"
-work = Path(tempfile.mkdtemp(prefix="vitro-keepass-"))
+work = Path(tempfile.mkdtemp(prefix="waldrich-keepass-"))
 started, failures = [], 0
 
 
@@ -78,15 +78,15 @@ def spoken(node, depth=0):
     return out
 
 
-ID = "io.github.jvwaldrich0.VitroKeepass"
+ID = "lu.waldrich.Keepass"
 env = {k: v for k, v in os.environ.items() if not k.startswith(("XDG_", "WAYLAND", "DBUS_", "QT_", "KDE", "SESSION"))}
 env |= {"HOME": str(work), "LANG": "C.UTF-8", "LC_ALL": "C.UTF-8", "LANGUAGE": "en", "QT_QPA_PLATFORM": "xcb", "QT_FORCE_STDERR_LOGGING": "1", "QT_LINUX_ACCESSIBILITY_ALWAYS_ON": "1", "DBUS_SYSTEM_BUS_ADDRESS": "disabled:"}
 for name in ("CONFIG", "DATA", "CACHE", "STATE"):
     env[f"XDG_{name}_HOME"] = str(work / name.lower())
 env["XDG_RUNTIME_DIR"] = str(work / "run")
 (work / "run").mkdir(mode=0o700)
-(work / "config/vitro-keepass").mkdir(parents=True)
-(work / "config/vitro-keepass/vitro-keepass.conf").write_text("[General]\nisland=true\nclipSeconds=5\n")
+(work / "config/waldrich-keepass").mkdir(parents=True)
+(work / "config/waldrich-keepass/waldrich-keepass.conf").write_text("[General]\nisland=true\nclipSeconds=5\n")
 try:
     entry = "".join(f"<String><Key>{k}</Key><Value>{v}</Value></String>" for k, v in {"Title": "Sample", "UserName": "ana", "Password": PASSWORD, "Notes": NOTE}.items())
     entry += f'<String><Key>PIN</Key><Value ProtectInMemory="True">{FIELD}</Value></String>'

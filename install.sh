@@ -5,7 +5,7 @@
 # usage: install.sh [--remove]
 set -euo pipefail
 here=$(cd "$(dirname "$0")" && pwd); build=$here/build
-prefix=$HOME/.local; data=${XDG_DATA_HOME:-$prefix/share}; id=io.github.jvwaldrich0.VitroKeepass
+prefix=$HOME/.local; data=${XDG_DATA_HOME:-$prefix/share}; id=lu.waldrich.Keepass
 desktop=$data/applications/$id.desktop; icon=$data/icons/hicolor/scalable/apps/$id.svg
 
 refresh() { # the menu and the icons, where these tools exist
@@ -14,17 +14,17 @@ refresh() { # the menu and the icons, where these tools exist
 }
 
 if [[ ${1:-} == --remove ]]; then
-    rm -f "$prefix/bin/vitro-keepass" "$desktop" "$icon"
+    rm -f "$prefix/bin/waldrich-keepass" "$desktop" "$icon"
     refresh
     echo "Removed. Your vaults, their backups and the preferences are as they were."
     exit
 fi
 
 cmake -S "$here" -B "$build" -DCMAKE_BUILD_TYPE=Release -DCMAKE_INSTALL_PREFIX="$prefix" > /dev/null
-cmake --build "$build" -j"${JOBS:-$(nproc)}" --target vitro-keepass > /dev/null
+cmake --build "$build" -j"${JOBS:-$(nproc)}" --target waldrich-keepass > /dev/null
 # install replaces the file instead of writing into it, so an open window goes on
-install -Dm755 "$build/vitro-keepass" "$prefix/bin/vitro-keepass"
+install -Dm755 "$build/waldrich-keepass" "$prefix/bin/waldrich-keepass"
 install -Dm644 "$build/$id.desktop" "$desktop"
 install -Dm644 "$here/data/icon.svg" "$icon"
 refresh
-echo "Installed. It is in the applications menu as Vitro KeePass."
+echo "Installed. It is in the applications menu as KeePass."
