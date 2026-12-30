@@ -5,7 +5,7 @@
 
 #include <QVariantMap>
 
-// What other programs of the session, like Dynamic Island, may ask. No secret goes through here in any direction:
+// What other programs of the session, like Waldrich Island, may ask. No secret goes through here in any direction:
 // they find an entry by its name, and it is this program that copies.
 class Door : public QObject
 {

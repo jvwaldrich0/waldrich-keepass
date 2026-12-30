@@ -53,7 +53,7 @@ Sheet {
     }
     Card {
         width: parent.width
-        title: "Dynamic Island"
+        title: qsTr("Island")
         Choice { text: qsTr("Search and copy from the island"); note: qsTr("While the vault is open. The island sees names, never passwords, but any other program of your session could ask for a copy the same way."); on: sheet.control.island; onToggled: on => sheet.control.island = on }
     }
     Card {
