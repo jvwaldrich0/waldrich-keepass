@@ -9,7 +9,7 @@ using namespace Qt::StringLiterals;
 
 namespace
 {
-const QString markType = u"application/x-vitro-keepass"_s;
+const QString markType = u"application/x-waldrich-keepass"_s;
 }
 
 Clip::Clip(QObject *parent)

@@ -47,18 +47,18 @@ int main(int argc, char *argv[])
 {
     harden();
     QApplication app(argc, argv); // the file dialog of KDE is only for programs with widgets
-    app.setOrganizationName(u"vitro-keepass"_s);
-    app.setApplicationName(u"vitro-keepass"_s);
+    app.setOrganizationName(u"waldrich-keepass"_s);
+    app.setApplicationName(u"waldrich-keepass"_s);
     app.setApplicationVersion(QStringLiteral(APP_VERSION));
     app.setDesktopFileName(QStringLiteral(APP_ID));
-    app.setApplicationDisplayName(u"Vitro KeePass"_s);
+    app.setApplicationDisplayName(u"KeePass"_s);
     app.setWindowIcon(QIcon::fromTheme(QStringLiteral(APP_ID), QIcon(u":/icon.svg"_s)));
     app.setQuitOnLastWindowClosed(false); // the window says when it ends
 
     QTranslator translator, engineTranslator;
     if (engineTranslator.load(QLocale(), u"engine"_s, u"_"_s, u":/i18n"_s))
         app.installTranslator(&engineTranslator);
-    if (translator.load(QLocale(), u"vitro-keepass"_s, u"_"_s, u":/i18n"_s))
+    if (translator.load(QLocale(), u"waldrich-keepass"_s, u"_"_s, u":/i18n"_s))
         app.installTranslator(&translator);
 
     QCommandLineParser parser;
@@ -73,7 +73,7 @@ int main(int argc, char *argv[])
         qCritical("The cryptography of this computer doesn't pass its own test: %s", qPrintable(Crypto::errorString()));
         return 1;
     }
-    Vault vault(QStandardPaths::writableLocation(QStandardPaths::GenericDataLocation) + u"/vitro-keepass"_s);
+    Vault vault(QStandardPaths::writableLocation(QStandardPaths::GenericDataLocation) + u"/waldrich-keepass"_s);
     Clip clip;
     App control(&vault, &clip);
     Door door(&vault, &clip, &control);
@@ -88,7 +88,7 @@ int main(int argc, char *argv[])
     engine.addImageProvider(u"vault"_s, new Pictures(&vault));
     QObject::connect(&engine, &QQmlApplicationEngine::objectCreationFailed, &app, [] { QCoreApplication::exit(1); }, Qt::QueuedConnection);
     engine.setInitialProperties({{u"vault"_s, QVariant::fromValue(&vault)}, {u"clip"_s, QVariant::fromValue(&clip)}, {u"control"_s, QVariant::fromValue(&control)}});
-    engine.loadFromModule("VitroKeepass", "Main");
+    engine.loadFromModule("WaldrichKeepass", "Main");
     if (engine.rootObjects().isEmpty())
         return 1;
     const auto come = [&](const QString &page, const QString &path) { QMetaObject::invokeMethod(engine.rootObjects().constFirst(), "come", Q_ARG(QVariant, page), Q_ARG(QVariant, path)); };

@@ -10,7 +10,7 @@
 class Door : public QObject
 {
     Q_OBJECT
-    Q_CLASSINFO("D-Bus Interface", "io.github.jvwaldrich0.VitroKeepass")
+    Q_CLASSINFO("D-Bus Interface", "lu.waldrich.Keepass")
 
 public:
     Door(Vault *vault, Clip *clip, App *app, QObject *parent = nullptr);

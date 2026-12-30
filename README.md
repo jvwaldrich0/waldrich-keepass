@@ -2,7 +2,7 @@
 
 <img src="data/icon.svg" alt="" width="96">
 
-# Vitro KeePass
+# Waldrich KeePass
 
 **Your KeePass vault in dark and light glass, for KDE Plasma 6. With the engine of KeePassXC inside.**
 
@@ -17,7 +17,7 @@
 
 </div>
 
-Made to sit next to [Vitro](https://github.com/jvwaldrich0/vitro), [Vitro Tasks](https://github.com/jvwaldrich0/vitro-tasks) and [Vitro Connect](https://github.com/jvwaldrich0/vitro-connect). It works with any Plasma theme, and follows your colors and accent.
+Made to sit next to [Vitro](https://github.com/jvwaldrich0/vitro), [Waldrich Tasks](https://github.com/jvwaldrich0/waldrich-tasks) and [Waldrich Connect](https://github.com/jvwaldrich0/waldrich-connect). It works with any Plasma theme, and follows your colors and accent.
 
 - **The same file**: opens and saves the KDBX vaults of KeePassXC and KeePass, with a password, a key file or both. You can go back at any time.
 - **Find it as you type**, and copy with `Ctrl+C`. The clipboard is cleared after 15 seconds, and clipboard managers are asked not to keep it.
@@ -32,7 +32,7 @@ Made to sit next to [Vitro](https://github.com/jvwaldrich0/vitro), [Vitro Tasks]
 
 ## Your vault
 
-Each change is saved at once, to a new file that only then takes the place of the old one. Before that, the old one is copied to `~/.local/share/vitro-keepass/backups/`: the last save, and the first of each of the last 14 days. If a vault can't be saved when it locks, an encrypted copy goes to `rescued/`, there too. All of them open with the password that the vault had at that time.
+Each change is saved at once, to a new file that only then takes the place of the old one. Before that, the old one is copied to `~/.local/share/waldrich-keepass/backups/`: the last save, and the first of each of the last 14 days. If a vault can't be saved when it locks, an encrypted copy goes to `rescued/`, there too. All of them open with the password that the vault had at that time.
 
 New vaults are KDBX 4 with AES-256 and Argon2d, tuned to take about a second on your computer, as KeePassXC makes them.
 
@@ -55,7 +55,7 @@ The cryptography and the reading and writing of vaults are **not mine**: they ar
 
 - A program that runs as you can still log your keys, look at the screen, or read the clipboard while a password is there. Nothing on a desktop protects from that.
 - While the vault is open, its passwords are in the memory of the program. Qt and QML make copies that can't be erased with certainty. Turn off or encrypt the swap.
-- The names of the last vaults, and where their key files are, stay in `~/.config/vitro-keepass/`.
+- The names of the last vaults, and where their key files are, stay in `~/.config/waldrich-keepass/`.
 
 `tests/secrets.py` looks for sample passwords in what the program prints, says on D-Bus, writes and shows to screen readers.
 
@@ -67,7 +67,7 @@ The cryptography and the reading and writing of vaults are **not mine**: they ar
 
 These need more than could be done and tested well: browser integration, SSH agent, quick unlock, hardware keys as YubiKey, Auto-Type, importing from other formats, several vaults at once, choosing the icon of an entry, opening an attachment without saving it first. A vault that needs a hardware key doesn't open. KeePassXC has all of them, and works on the same file.
 
-Vitro KeePass is not made by, affiliated with or supported by the KeePassXC Team or KeePass.
+Waldrich KeePass is not made by, affiliated with or supported by the KeePassXC Team or KeePass.
 
 ## Install
 
@@ -75,8 +75,8 @@ You need Qt 6.9 or later, KWindowSystem 6, KGuiAddons 6, Botan 3, zlib, CMake an
 
 ```sh
 sudo pacman -S --needed base-devel git cmake qt6-declarative qt6-svg qt6-tools kwindowsystem kguiaddons botan zlib
-git clone https://github.com/jvwaldrich0/vitro-keepass
-cd vitro-keepass
+git clone https://github.com/jvwaldrich0/waldrich-keepass
+cd waldrich-keepass
 ./install.sh
 ```
 

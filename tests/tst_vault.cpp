@@ -529,8 +529,8 @@ int main(int argc, char *argv[])
         qputenv(name, "disabled:");
     qputenv("QT_QPA_PLATFORM", "offscreen");
     QGuiApplication app(argc, argv);
-    app.setOrganizationName(u"vitro-keepass"_s);
-    app.setApplicationName(u"vitro-keepass"_s);
+    app.setOrganizationName(u"waldrich-keepass"_s);
+    app.setApplicationName(u"waldrich-keepass"_s);
     TestVault test;
     return QTest::qExec(&test, argc, argv);
 }

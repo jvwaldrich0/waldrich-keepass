@@ -6,7 +6,7 @@ All cryptography and the reading and writing of KDBX files are theirs. See engin
 Its Portuguese and Spanish texts, in engine/i18n, are by the translators of KeePassXC.
 QtIOCompressor, inside of it, by Nokia (LGPL-2.1 or GPL-3.0)
 zxcvbn in C, inside of it, by Tony Evans (MIT)
-Vitro KeePass is not made by, affiliated with or supported by the KeePassXC Team or KeePass.
+Waldrich KeePass is not made by, affiliated with or supported by the KeePassXC Team or KeePass.
 
 Botan, by Jack Lloyd and others (BSD-2-Clause): https://botan.randombit.net
 The words of the passphrases, in engine/eff_large.wordlist: the long list of the Electronic Frontier Foundation (CC-BY-4.0):

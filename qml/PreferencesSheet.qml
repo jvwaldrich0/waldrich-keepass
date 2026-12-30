@@ -9,7 +9,7 @@ Sheet {
     glyph: "settings"
     light: true
     title: qsTr("Preferences")
-    subtitle: "Vitro KeePass " + Qt.application.version
+    subtitle: "KeePass " + Qt.application.version
 
     component Choice: Item {
         id: choice

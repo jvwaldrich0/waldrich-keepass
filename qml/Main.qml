@@ -31,7 +31,7 @@ Window {
 
     flags: Qt.Window | Qt.FramelessWindowHint
     color: "transparent"
-    title: "Vitro KeePass" // not the vault nor the entry: every program can read it
+    title: "KeePass" // not the vault nor the entry: every program can read it
     width: 1080
     height: 720
     minimumWidth: 380
