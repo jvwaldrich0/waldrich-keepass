@@ -9,7 +9,7 @@ TextBox {
     secret: !shown
     fixed: true
     atRight: false
-    room: eye ? 28 : 0
+    room: eye ? Theme.px(28) : 0
     input.inputMethodHints: Qt.ImhSensitiveData | Qt.ImhNoPredictiveText | Qt.ImhNoAutoUppercase
     GlyphButton {
         visible: box.eye

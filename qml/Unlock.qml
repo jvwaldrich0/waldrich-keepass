@@ -54,14 +54,14 @@ Item {
     Column {
         id: all
         anchors.centerIn: parent
-        width: Math.min(384, parent.width - 40)
+        width: Math.min(Theme.px(384), parent.width - 40)
         spacing: 14
-        Image { anchors.horizontalCenter: parent.horizontalCenter; source: "qrc:/icon.svg"; sourceSize: Qt.size(176, 176); width: 88; height: 88 }
+        Image { visible: page.height > Theme.px(page.chosen ? 470 : 300); anchors.horizontalCenter: parent.horizontalCenter; source: "qrc:/icon.svg"; sourceSize: Qt.size(176, 176); width: Theme.px(88); height: width }
         Column {
             width: parent.width
             spacing: 4
-            Text { width: parent.width; horizontalAlignment: Text.AlignHCenter; elide: Text.ElideMiddle; text: page.chosen ? page.path.split("/").pop().replace(/\.kdbx$/i, "") : qsTr("Your passwords, in glass"); textFormat: Text.PlainText; color: Theme.text; font.pixelSize: 24; font.weight: Font.Bold }
-            Text { width: parent.width; horizontalAlignment: Text.AlignHCenter; wrapMode: Text.Wrap; text: page.why ? page.why : page.chosen ? qsTr("Locked") : qsTr("Create a vault, or open one of KeePassXC or KeePass."); textFormat: Text.PlainText; color: page.why ? Theme.warning : Theme.dim; font.pixelSize: 13 }
+            Text { width: parent.width; horizontalAlignment: Text.AlignHCenter; elide: Text.ElideMiddle; text: page.chosen ? page.path.split("/").pop().replace(/\.kdbx$/i, "") : qsTr("Your passwords, in glass"); textFormat: Text.PlainText; color: Theme.text; font.pixelSize: Theme.px(24); font.weight: Font.Bold }
+            Text { width: parent.width; horizontalAlignment: Text.AlignHCenter; wrapMode: Text.Wrap; text: page.why ? page.why : page.chosen ? qsTr("Locked") : qsTr("Create a vault, or open one of KeePassXC or KeePass."); textFormat: Text.PlainText; color: page.why ? Theme.warning : Theme.dim; font.pixelSize: Theme.px(13) }
         }
         Column {
             visible: page.chosen
@@ -70,7 +70,7 @@ Item {
             SecretBox {
                 id: word
                 width: parent.width
-                implicitHeight: 46
+                implicitHeight: Theme.px(46)
                 hint: qsTr("Password")
                 enabled: !page.vault.working
                 onAccepted: page.unlock()
@@ -82,12 +82,12 @@ Item {
                     NumberAnimation { target: nudge; property: "x"; to: 0; duration: Theme.quick; easing.type: Easing.OutBack }
                 }
             }
-            Text { visible: text !== ""; width: parent.width; wrapMode: Text.Wrap; horizontalAlignment: Text.AlignHCenter; text: page.problem; textFormat: Text.PlainText; color: Theme.danger; font.pixelSize: 12; Accessible.role: Accessible.AlertMessage; Accessible.name: text }
+            Text { visible: text !== ""; width: parent.width; wrapMode: Text.Wrap; horizontalAlignment: Text.AlignHCenter; text: page.problem; textFormat: Text.PlainText; color: Theme.danger; font.pixelSize: Theme.px(12); Accessible.role: Accessible.AlertMessage; Accessible.name: text }
             Item {
                 width: parent.width
-                height: 34
+                height: Theme.px(34)
                 Chip { anchors.verticalCenter: parent.verticalCenter; glyph: "key"; set: page.keyFile !== ""; tint: Theme.accent; text: set ? page.keyFile.split("/").pop() : qsTr("Key file"); removable: set; onRemoved: page.keyFile = ""; onClicked: key.open() }
-                PillButton { anchors.right: parent.right; height: 34; primary: true; glyph: "lock-open"; enabled: !page.vault.working && (word.text !== "" || page.keyFile !== ""); text: page.vault.working ? qsTr("Opening…") : qsTr("Unlock"); onClicked: page.unlock() }
+                PillButton { anchors.right: parent.right; height: Theme.px(34); primary: true; glyph: "lock-open"; enabled: !page.vault.working && (word.text !== "" || page.keyFile !== ""); text: page.vault.working ? qsTr("Opening…") : qsTr("Unlock"); onClicked: page.unlock() }
             }
         }
         Column { // the others
@@ -97,12 +97,12 @@ Item {
             spacing: 2
             topPadding: 6
             Repeater {
-                model: parent.others.slice(0, page.height > 640 ? 4 : 2)
+                model: parent.others.slice(0, page.height > Theme.px(640) ? 4 : 2)
                 Rectangle {
                     id: line
                     required property var modelData
                     width: parent.width
-                    height: 46
+                    height: Theme.px(46)
                     radius: 13
                     opacity: modelData.there ? 1 : 0.5
                     color: area.containsMouse || away.hovering ? Theme.hover : Theme.row
@@ -116,13 +116,13 @@ Item {
                     Keys.onReturnPressed: pick()
                     Keys.onSpacePressed: pick()
                     function pick() { if (modelData.there) page.choose(modelData.path, modelData.keyFile); }
-                    Glyph { x: 14; anchors.verticalCenter: parent.verticalCenter; name: "encrypted"; size: 19; color: Theme.dim }
+                    Glyph { x: 14; anchors.verticalCenter: parent.verticalCenter; name: "encrypted"; size: Theme.px(19); color: Theme.dim }
                     Column {
-                        x: 44
-                        width: parent.width - 84
+                        x: 25 + Theme.px(19)
+                        width: parent.width - x - 12 - Theme.px(28)
                         anchors.verticalCenter: parent.verticalCenter
-                        Text { width: parent.width; elide: Text.ElideRight; text: line.modelData.name; textFormat: Text.PlainText; color: Theme.text; font.pixelSize: 13 }
-                        Text { width: parent.width; elide: Text.ElideMiddle; text: line.modelData.there ? line.modelData.folder : qsTr("The file isn't there"); textFormat: Text.PlainText; color: Theme.dim; font.pixelSize: 11 }
+                        Text { width: parent.width; elide: Text.ElideRight; text: line.modelData.name; textFormat: Text.PlainText; color: Theme.text; font.pixelSize: Theme.px(13) }
+                        Text { width: parent.width; elide: Text.ElideMiddle; text: line.modelData.there ? line.modelData.folder : qsTr("The file isn't there"); textFormat: Text.PlainText; color: Theme.dim; font.pixelSize: Theme.px(11) }
                     }
                     MouseArea { id: area; anchors.fill: parent; hoverEnabled: true; onClicked: line.pick() }
                     GlyphButton { id: away; property bool hovering: over.hovered; HoverHandler { id: over } visible: area.containsMouse || hovering; anchors { right: parent.right; rightMargin: 9; verticalCenter: parent.verticalCenter } glyph: "close"; label: qsTr("Take out of this list"); onClicked: page.app.control.forget(line.modelData.path) }

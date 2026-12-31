@@ -18,14 +18,14 @@ Sheet {
         property alias on: toggle.on
         signal toggled(bool on)
         width: parent.width
-        height: Math.max(26, words.height)
+        height: Math.max(Theme.px(26), words.height)
         Column {
             id: words
             width: parent.width - 54
             anchors.verticalCenter: parent.verticalCenter
             spacing: 2
-            Text { width: parent.width; wrapMode: Text.Wrap; text: choice.text; color: Theme.text; font.pixelSize: 13 }
-            Text { visible: text !== ""; width: parent.width; wrapMode: Text.Wrap; text: choice.note; color: Theme.dim; font.pixelSize: 11 }
+            Text { width: parent.width; wrapMode: Text.Wrap; text: choice.text; color: Theme.text; font.pixelSize: Theme.px(13) }
+            Text { visible: text !== ""; width: parent.width; wrapMode: Text.Wrap; text: choice.note; color: Theme.dim; font.pixelSize: Theme.px(11) }
         }
         Toggle { id: toggle; anchors { right: parent.right; verticalCenter: parent.verticalCenter } label: choice.text; onToggled: on => choice.toggled(on) }
     }
@@ -37,8 +37,8 @@ Sheet {
         property var name
         signal chosen(int value)
         width: parent.width
-        height: 28
-        Text { anchors { left: parent.left; right: chip.left; rightMargin: 8; verticalCenter: parent.verticalCenter } elide: Text.ElideRight; text: amount.text; color: Theme.text; font.pixelSize: 13 }
+        height: Theme.px(28)
+        Text { anchors { left: parent.left; right: chip.left; rightMargin: 8; verticalCenter: parent.verticalCenter } elide: Text.ElideRight; text: amount.text; color: Theme.text; font.pixelSize: Theme.px(13) }
         Chip { id: chip; anchors.right: parent.right; set: true; tint: Theme.accent; text: amount.name(amount.value); onClicked: sheet.app.pick(amount.values.map(v => ({ name: amount.name(v) })), amount.values.indexOf(amount.value), mapToItem(null, 0, height + 4), i => amount.chosen(amount.values[i])) }
     }
 
@@ -60,7 +60,7 @@ Sheet {
         visible: sheet.app.vault.open
         width: parent.width
         title: qsTr("This vault")
-        Text { width: parent.width; wrapMode: Text.Wrap; text: sheet.app.vault.protection; color: Theme.dim; font.pixelSize: 11 }
+        Text { width: parent.width; wrapMode: Text.Wrap; text: sheet.app.vault.protection; color: Theme.dim; font.pixelSize: Theme.px(11) }
         Flow {
             width: parent.width
             spacing: 8

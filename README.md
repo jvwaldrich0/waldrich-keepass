@@ -71,10 +71,10 @@ Waldrich KeePass is not made by, affiliated with or supported by the KeePassXC T
 
 ## Install
 
-You need Qt 6.9 or later, KWindowSystem 6, KGuiAddons 6, Botan 3, zlib, CMake and a C++20 compiler. On Arch Linux:
+You need Qt 6.9 or later, KConfig 6, KWindowSystem 6, KGuiAddons 6, Botan 3, zlib, CMake and a C++20 compiler. On Arch Linux:
 
 ```sh
-sudo pacman -S --needed base-devel git cmake qt6-declarative qt6-svg qt6-tools kwindowsystem kguiaddons botan zlib
+sudo pacman -S --needed base-devel git cmake qt6-declarative qt6-svg qt6-tools kconfig kwindowsystem kguiaddons botan zlib
 git clone https://github.com/jvwaldrich0/waldrich-keepass
 cd waldrich-keepass
 ./install.sh

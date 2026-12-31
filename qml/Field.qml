@@ -15,7 +15,7 @@ Rectangle {
     signal followed
     readonly property bool seen: shown !== ""
     width: parent?.width ?? 0
-    height: Math.max(54, words.height + 20)
+    height: Math.max(Theme.px(54), words.height + 20)
     radius: 13
     color: area.containsMouse ? Theme.hover : "transparent"
     Behavior on color { ColorAnimation { duration: Theme.quick } }
@@ -34,7 +34,7 @@ Rectangle {
         width: parent.width - 24 - row.width
         anchors.verticalCenter: parent.verticalCenter
         spacing: 3
-        Text { width: parent.width; elide: Text.ElideRight; text: field.label; textFormat: Text.PlainText; color: Theme.dim; font.pixelSize: 11 }
+        Text { width: parent.width; elide: Text.ElideRight; text: field.label; textFormat: Text.PlainText; color: Theme.dim; font.pixelSize: Theme.px(11) }
         Text {
             width: parent.width
             wrapMode: field.seen ? Text.WrapAnywhere : Text.NoWrap
@@ -42,7 +42,7 @@ Rectangle {
             text: field.hidden ? (field.seen ? Say.colored(field.shown) : "••••••••••••") : field.value
             textFormat: field.seen ? Text.StyledText : Text.PlainText
             color: Theme.text
-            font.pixelSize: 14
+            font.pixelSize: Theme.px(14)
             font.family: field.seen ? "monospace" : Qt.application.font.family
             font.letterSpacing: field.hidden && !field.seen ? 1.5 : 0
             Accessible.ignored: field.hidden // a screen reader hears that it can be copied, not what it is
@@ -54,6 +54,6 @@ Rectangle {
         Row { id: more; anchors.verticalCenter: parent.verticalCenter }
         GlyphButton { visible: field.link; activeFocusOnTab: false; glyph: "open-in-new"; label: qsTr("Open in the browser"); onClicked: field.followed() }
         GlyphButton { visible: field.hidden; glyph: field.seen ? "visibility-off" : "visibility"; label: field.seen ? qsTr("Hide") : qsTr("Show"); onClicked: field.eyed() }
-        GlyphButton { activeFocusOnTab: false; glyph: "content-copy"; size: 16; label: qsTr("Copy"); onClicked: field.copied() }
+        GlyphButton { activeFocusOnTab: false; glyph: "content-copy"; size: Theme.px(16); label: qsTr("Copy"); onClicked: field.copied() }
     }
 }

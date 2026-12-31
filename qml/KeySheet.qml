@@ -24,7 +24,7 @@ Sheet {
     Chip { glyph: "key"; set: sheet.oldFile !== ""; tint: Theme.accent; text: set ? sheet.oldFile.split("/").pop() : qsTr("Current key file"); removable: set; onRemoved: sheet.oldFile = ""; onClicked: choose.open() }
     Rectangle { width: parent.width; height: 1; color: Theme.line }
     KeyFields { id: keys; width: parent.width; name: qsTr("New password"); app: sheet.app; onAccepted: sheet.save() }
-    Text { width: parent.width; wrapMode: Text.Wrap; lineHeight: 1.12; text: qsTr("The backups made until now keep the old password."); color: Theme.dim; font.pixelSize: 12 }
+    Text { width: parent.width; wrapMode: Text.Wrap; lineHeight: 1.12; text: qsTr("The backups made until now keep the old password."); color: Theme.dim; font.pixelSize: Theme.px(12) }
     FileDialog { id: choose; title: qsTr("Key file"); onAccepted: sheet.oldFile = sheet.app.control.localPath(selectedFile) }
     Connections {
         target: sheet.app.vault

@@ -4,7 +4,6 @@
 #include <QDesktopServices>
 #include <QDir>
 #include <QFileInfo>
-#include <QStandardPaths>
 #include <QUrl>
 
 using namespace Qt::StringLiterals;
@@ -18,11 +17,6 @@ App::App(Vault *vault, Clip *clip, QObject *parent)
     m_guard.setWithScreen(lockWithScreen());
     connect(&m_guard, &Guard::away, vault, &Vault::lock);
     connect(vault, &Vault::opened, &m_guard, &Guard::used);
-}
-
-qreal App::pace()
-{
-    return qBound(0.0, QSettings(QStandardPaths::writableLocation(QStandardPaths::GenericConfigLocation) + u"/kdeglobals"_s, QSettings::IniFormat).value(u"KDE/AnimationDurationFactor"_s, 1.0).toDouble(), 4.0);
 }
 
 void App::set(const char *key, const QVariant &value)

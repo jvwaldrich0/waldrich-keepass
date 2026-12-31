@@ -32,7 +32,7 @@ Item {
         signal fold
         readonly property bool on: !side.app.compact && side.app.kind === kind && side.app.key === key
         width: parent.width
-        height: 32
+        height: Theme.px(32)
         radius: 10
         color: over.containsDrag ? Qt.alpha(Theme.accent, 0.34) : on ? Qt.alpha(Theme.accent, Theme.dark ? 0.24 : 0.16) : area.containsMouse ? Theme.hover : "transparent"
         Behavior on color { ColorAnimation { duration: Theme.quick } }
@@ -44,17 +44,17 @@ Item {
         Accessible.onPressAction: side.app.go(kind, key)
         Keys.onReturnPressed: side.app.go(kind, key)
         Keys.onSpacePressed: side.app.go(kind, key)
-        Glyph { x: 10 + entry.depth * 13; anchors.verticalCenter: parent.verticalCenter; size: 17; name: entry.glyph; color: entry.on ? Theme.accent : Theme.dim; Behavior on color { ColorAnimation { duration: Theme.quick } } }
+        Glyph { x: 10 + entry.depth * 13; anchors.verticalCenter: parent.verticalCenter; size: Theme.px(17); name: entry.glyph; color: entry.on ? Theme.accent : Theme.dim; Behavior on color { ColorAnimation { duration: Theme.quick } } }
         Text {
-            anchors { left: parent.left; leftMargin: 36 + entry.depth * 13; right: number.left; rightMargin: 6; verticalCenter: parent.verticalCenter }
+            anchors { left: parent.left; leftMargin: 19 + Theme.px(17) + entry.depth * 13; right: number.left; rightMargin: 6; verticalCenter: parent.verticalCenter }
             elide: Text.ElideRight
             text: entry.name
             textFormat: Text.PlainText
             color: Theme.text
-            font.pixelSize: 13
+            font.pixelSize: Theme.px(13)
             font.weight: entry.on ? Font.DemiBold : Font.Normal
         }
-        Text { id: number; anchors { right: parent.right; rightMargin: 10; verticalCenter: parent.verticalCenter } text: entry.folds ? "" : entry.count || ""; color: Theme.dim; font.pixelSize: 11; font.features: ({ "tnum": 1 }) }
+        Text { id: number; anchors { right: parent.right; rightMargin: 10; verticalCenter: parent.verticalCenter } text: entry.folds ? "" : entry.count || ""; color: Theme.dim; font.pixelSize: Theme.px(11); font.features: ({ "tnum": 1 }) }
         MouseArea {
             id: area
             anchors.fill: parent
@@ -62,22 +62,22 @@ Item {
             acceptedButtons: Qt.LeftButton | Qt.RightButton
             onClicked: mouse => mouse.button === Qt.RightButton ? entry.menu(mapToItem(null, mouse.x, mouse.y)) : side.app.go(entry.kind, entry.key)
         }
-        GlyphButton { visible: entry.folds; anchors { right: parent.right; rightMargin: 4; verticalCenter: parent.verticalCenter } width: 24; height: 24; size: 16; activeFocusOnTab: false; glyph: entry.folded ? "chevron-right" : "keyboard-arrow-down"; label: entry.folded ? qsTr("Show its groups") : qsTr("Hide its groups"); onClicked: entry.fold() }
+        GlyphButton { visible: entry.folds; anchors { right: parent.right; rightMargin: 4; verticalCenter: parent.verticalCenter } width: Theme.px(24); height: width; size: Theme.px(16); activeFocusOnTab: false; glyph: entry.folded ? "chevron-right" : "keyboard-arrow-down"; label: entry.folded ? qsTr("Show its groups") : qsTr("Hide its groups"); onClicked: entry.fold() }
         DropArea { id: over; anchors.fill: parent; enabled: entry.drops !== null; onDropped: entry.drops(side.app.dragged) }
     }
     component Title: Item {
         property alias text: words.text
         default property alias tool: spot.data
         width: parent.width
-        height: 40
-        Text { id: words; x: 10; anchors { bottom: parent.bottom; bottomMargin: 7 } color: Theme.dim; font.pixelSize: 11; font.weight: Font.DemiBold }
-        Item { id: spot; anchors { right: parent.right; rightMargin: 3; bottom: parent.bottom } width: 28; height: 28 }
+        height: Theme.px(40)
+        Text { id: words; x: 10; anchors { bottom: parent.bottom; bottomMargin: 7 } color: Theme.dim; font.pixelSize: Theme.px(11); font.weight: Font.DemiBold }
+        Item { id: spot; anchors { right: parent.right; rightMargin: 3; bottom: parent.bottom } width: Theme.px(28); height: width }
     }
 
     Flickable {
         id: flick
         acceptedButtons: Qt.NoButton
-        anchors { fill: parent; topMargin: 46; bottomMargin: 46; leftMargin: 8; rightMargin: 8 }
+        anchors { fill: parent; topMargin: 32 + Theme.px(14); bottomMargin: 14 + Theme.px(32); leftMargin: 8; rightMargin: 8 }
         clip: true
         boundsBehavior: Flickable.StopAtBounds
         contentHeight: all.height
@@ -109,7 +109,7 @@ Item {
                     onFold: side.closed = Object.assign({}, side.closed, { [modelData.id]: !folded })
                 }
             }
-            Text { visible: side.groups.length === 0; x: 10; width: parent.width - 20; wrapMode: Text.Wrap; text: qsTr("No groups yet"); color: Theme.faint; font.pixelSize: 12 }
+            Text { visible: side.groups.length === 0; x: 10; width: parent.width - 20; wrapMode: Text.Wrap; text: qsTr("No groups yet"); color: Theme.faint; font.pixelSize: Theme.px(12) }
             Title { visible: side.app.vault.tags.length > 0; text: qsTr("Tags") }
             Repeater {
                 model: side.app.vault.tags
@@ -126,7 +126,7 @@ Item {
         id: foot
         readonly property bool wrong: side.app.vault.unsaved
         anchors { left: parent.left; right: parent.right; bottom: parent.bottom; margins: 8 }
-        height: 32
+        height: Theme.px(32)
         radius: 10
         color: touch.containsMouse ? Theme.hover : "transparent"
         Behavior on color { ColorAnimation { duration: Theme.quick } }
@@ -138,14 +138,14 @@ Item {
         Accessible.onPressAction: act()
         Keys.onReturnPressed: act()
         function act() { wrong ? side.app.vault.saveNow() : side.app.vault.lock(); }
-        Glyph { x: 10; anchors.verticalCenter: parent.verticalCenter; size: 17; name: foot.wrong ? "warning" : side.app.vault.saving ? "save" : touch.containsMouse ? "lock" : "lock-open"; color: foot.wrong ? Theme.warning : Theme.dim }
+        Glyph { x: 10; anchors.verticalCenter: parent.verticalCenter; size: Theme.px(17); name: foot.wrong ? "warning" : side.app.vault.saving ? "save" : touch.containsMouse ? "lock" : "lock-open"; color: foot.wrong ? Theme.warning : Theme.dim }
         Text {
-            anchors { left: parent.left; leftMargin: 36; right: parent.right; rightMargin: 8; verticalCenter: parent.verticalCenter }
+            anchors { left: parent.left; leftMargin: 19 + Theme.px(17); right: parent.right; rightMargin: 8; verticalCenter: parent.verticalCenter }
             elide: Text.ElideRight
             text: foot.wrong ? qsTr("Not saved. Try again") : touch.containsMouse ? qsTr("Lock now") : side.app.vault.saving ? qsTr("Saving…") : side.app.vault.name
             textFormat: Text.PlainText
             color: foot.wrong ? Theme.warning : Theme.dim
-            font.pixelSize: 12
+            font.pixelSize: Theme.px(12)
         }
         MouseArea { id: touch; anchors.fill: parent; hoverEnabled: true; onClicked: foot.act() }
     }

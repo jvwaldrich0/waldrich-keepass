@@ -7,7 +7,7 @@ Shape {
     id: ring
     property real share: 1
     property color tint: Theme.accent
-    property real size: 20
+    property real size: Theme.px(20)
     width: size
     height: size
     antialiasing: true
