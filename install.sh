@@ -7,6 +7,7 @@ set -euo pipefail
 here=$(cd "$(dirname "$0")" && pwd); build=$here/build
 prefix=$HOME/.local; data=${XDG_DATA_HOME:-$prefix/share}; id=lu.waldrich.Keepass
 desktop=$data/applications/$id.desktop; icon=$data/icons/hicolor/scalable/apps/$id.svg
+search=$data/krunner/dbusplugins/$id.desktop
 
 refresh() { # the menu and the icons, where these tools exist
     { update-desktop-database -q "$data/applications" || true; kbuildsycoca6 || true; } > /dev/null 2>&1
@@ -14,7 +15,7 @@ refresh() { # the menu and the icons, where these tools exist
 }
 
 if [[ ${1:-} == --remove ]]; then
-    rm -f "$prefix/bin/waldrich-keepass" "$desktop" "$icon"
+    rm -f "$prefix/bin/waldrich-keepass" "$desktop" "$icon" "$search"
     refresh
     echo "Removed. Your vaults, their backups and the preferences are as they were."
     exit
@@ -26,5 +27,6 @@ cmake --build "$build" -j"${JOBS:-$(nproc)}" --target waldrich-keepass > /dev/nu
 install -Dm755 "$build/waldrich-keepass" "$prefix/bin/waldrich-keepass"
 install -Dm644 "$build/$id.desktop" "$desktop"
 install -Dm644 "$here/data/icon.svg" "$icon"
+install -Dm644 "$build/krunner/$id.desktop" "$search"
 refresh
 echo "Installed. It is in the applications menu as KeePass."

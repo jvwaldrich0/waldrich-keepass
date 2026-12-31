@@ -54,7 +54,7 @@ Sheet {
     Card {
         width: parent.width
         title: qsTr("Island")
-        Choice { text: qsTr("Search and copy from the island"); note: qsTr("While the vault is open. The island sees names, never passwords, but any other program of your session could ask for a copy the same way."); on: sheet.control.island; onToggled: on => sheet.control.island = on }
+        Choice { text: qsTr("Search and copy from the desktop"); note: qsTr("While the vault is open. Plasma's search and the island see names, never passwords, but any other program of your session could ask for a copy the same way."); on: sheet.control.island; onToggled: on => sheet.control.island = on }
     }
     Card {
         visible: sheet.app.vault.open
