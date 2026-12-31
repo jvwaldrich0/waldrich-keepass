@@ -15,6 +15,7 @@ add_link_options(-Wl,-z,relro,-z,now)
 
 find_package(Qt6 6.9 REQUIRED COMPONENTS Concurrent DBus Quick Svg Widgets LinguistTools)
 find_package(Qt6 OPTIONAL_COMPONENTS Test)
+find_package(KF6Config REQUIRED)
 find_package(KF6WindowSystem REQUIRED)
 find_package(KF6GuiAddons REQUIRED)
 include(GNUInstallDirs)
@@ -26,12 +27,12 @@ set_source_files_properties(qml/Theme.qml qml/Say.qml PROPERTIES QT_QML_SINGLETO
 set(CORE src/vault.h src/vault.cpp src/entries.h src/entries.cpp src/clip.h src/clip.cpp src/guard.h src/guard.cpp src/app.h src/app.cpp src/door.h src/door.cpp)
 qt_add_executable(waldrich-keepass src/main.cpp)
 qt_add_qml_module(waldrich-keepass URI WaldrichKeepass
-    SOURCES ${CORE} src/frame.h src/frame.cpp src/mark.h src/mark.cpp
+    SOURCES ${CORE} src/desktop.h src/desktop.cpp src/frame.h src/frame.cpp src/mark.h src/mark.cpp
     QML_FILES ${QML_FILES})
 target_include_directories(waldrich-keepass PRIVATE src)
 target_compile_definitions(waldrich-keepass PRIVATE APP_ID="${APP_ID}" APP_VERSION="${PROJECT_VERSION}")
 target_compile_options(waldrich-keepass PRIVATE -Wall -Wextra)
-target_link_libraries(waldrich-keepass PRIVATE engine Qt6::DBus Qt6::Quick Qt6::Svg Qt6::Widgets KF6::WindowSystem KF6::GuiAddons)
+target_link_libraries(waldrich-keepass PRIVATE engine Qt6::DBus Qt6::Quick Qt6::Svg Qt6::Widgets KF6::ConfigCore KF6::WindowSystem KF6::GuiAddons)
 qt_add_resources(waldrich-keepass "icon" PREFIX "/" BASE data FILES data/icon.svg)
 qt_add_resources(waldrich-keepass "words" PREFIX "/wordlists" BASE engine FILES engine/eff_large.wordlist)
 qt_add_translations(TARGETS waldrich-keepass SOURCE_TARGETS waldrich-keepass TS_FILES i18n/waldrich-keepass_pt.ts i18n/waldrich-keepass_es.ts RESOURCE_PREFIX /i18n)
@@ -50,6 +51,11 @@ if(TARGET Qt6::Test)
     add_test(NAME secrets COMMAND python3 ${CMAKE_SOURCE_DIR}/tests/secrets.py $<TARGET_FILE:waldrich-keepass>)
     set_tests_properties(vault secrets PROPERTIES TIMEOUT 120 SKIP_RETURN_CODE 77)
     set_tests_properties(vault PROPERTIES ENVIRONMENT "QT_QPA_PLATFORM=offscreen")
+    qt_add_executable(tst_look EXCLUDE_FROM_ALL tests/tst_look.cpp src/desktop.h src/desktop.cpp)
+    target_include_directories(tst_look PRIVATE src)
+    target_compile_options(tst_look PRIVATE -Wall -Wextra)
+    target_link_libraries(tst_look PRIVATE Qt6::Gui Qt6::Qml Qt6::Test KF6::ConfigCore)
+    add_test(NAME look COMMAND dbus-run-session -- $<TARGET_FILE:tst_look>) # on a bus of its own, away from the desktop
 endif()
 
 configure_file(data/waldrich-keepass.desktop.in ${APP_ID}.desktop @ONLY)

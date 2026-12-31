@@ -7,7 +7,7 @@ Rectangle {
     property string name
     property string image
     property int icon: 0
-    property real size: 34
+    property real size: Theme.px(34)
     readonly property string glyph: Say.drawing(icon)
     readonly property color tint: Say.hue(name)
     width: size

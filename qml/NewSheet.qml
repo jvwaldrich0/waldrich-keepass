@@ -20,7 +20,7 @@ Sheet {
     }
     TextBox { id: name; width: parent.width; atRight: false; hint: qsTr("Name, as Personal"); input.maximumLength: 80; onAccepted: keys.first.input.forceActiveFocus() }
     KeyFields { id: keys; width: parent.width; app: sheet.app; onAccepted: sheet.save() }
-    Text { width: parent.width; wrapMode: Text.Wrap; lineHeight: 1.12; text: qsTr("Nobody can recover this password for you, so choose one that you won't forget."); color: Theme.dim; font.pixelSize: 12 }
+    Text { width: parent.width; wrapMode: Text.Wrap; lineHeight: 1.12; text: qsTr("Nobody can recover this password for you, so choose one that you won't forget."); color: Theme.dim; font.pixelSize: Theme.px(12) }
     FileDialog {
         id: where
         title: qsTr("Where to keep the vault")

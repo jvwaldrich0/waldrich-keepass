@@ -14,7 +14,6 @@ class App : public QObject
     Q_OBJECT
     QML_ELEMENT
     QML_UNCREATABLE("There is one, made by the program")
-    Q_PROPERTY(qreal pace READ pace CONSTANT) // of the animations, as set for the desktop: 0 is none
     Q_PROPERTY(QVariantList recent READ recent NOTIFY recentChanged) // {path, name, folder, keyFile, there}
     Q_PROPERTY(int clipSeconds READ clipSeconds WRITE setClipSeconds NOTIFY changed)
     Q_PROPERTY(int lockMinutes READ lockMinutes WRITE setLockMinutes NOTIFY changed) // 0 is never
@@ -24,7 +23,6 @@ class App : public QObject
 
 public:
     App(Vault *vault, Clip *clip, QObject *parent = nullptr);
-    static qreal pace();
     QVariantList recent() const;
     int clipSeconds() const { return qBound(5, m_settings.value("clipSeconds", 15).toInt(), 300); }
     int lockMinutes() const { return qBound(0, m_settings.value("lockMinutes", 5).toInt(), 240); }

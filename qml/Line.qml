@@ -8,8 +8,8 @@ Item {
     required property var item
     required property int index
     readonly property bool on: app.opened === item.id
-    readonly property bool narrow: width < 330
-    implicitHeight: 54
+    readonly property bool narrow: width < Theme.px(330)
+    implicitHeight: Theme.px(54)
     opacity: app.dragged?.id === item.id ? 0.35 : 1
     Accessible.role: Accessible.ListItem
     Accessible.name: item.title
@@ -55,18 +55,18 @@ Item {
     Column {
         anchors { left: picture.right; leftMargin: 12; right: parent.right; rightMargin: tools.visible ? tools.width + 14 : signs.width + 20; verticalCenter: parent.verticalCenter }
         spacing: 2
-        Text { width: parent.width; elide: Text.ElideRight; text: row.item.title || qsTr("Without a title"); textFormat: Text.PlainText; color: Theme.text; font.pixelSize: 14 }
-        Text { visible: text !== ""; width: parent.width; elide: Text.ElideRight; text: row.item.note || row.item.username || row.item.host; textFormat: Text.PlainText; color: row.item.note ? Theme.warning : Theme.dim; font.pixelSize: 12 }
+        Text { width: parent.width; elide: Text.ElideRight; text: row.item.title || qsTr("Without a title"); textFormat: Text.PlainText; color: Theme.text; font.pixelSize: Theme.px(14) }
+        Text { visible: text !== ""; width: parent.width; elide: Text.ElideRight; text: row.item.note || row.item.username || row.item.host; textFormat: Text.PlainText; color: row.item.note ? Theme.warning : Theme.dim; font.pixelSize: Theme.px(12) }
     }
     Row {
         id: signs
         visible: !tools.visible
         anchors { right: parent.right; rightMargin: 14; verticalCenter: parent.verticalCenter }
         spacing: 8
-        Text { visible: !row.narrow && !row.app.opened && ["all", "search", "codes", "attention", "tag"].includes(row.app.kind); anchors.verticalCenter: parent.verticalCenter; text: row.item.place; textFormat: Text.PlainText; color: Theme.faint; font.pixelSize: 11 }
-        Glyph { visible: row.item.expired; anchors.verticalCenter: parent.verticalCenter; name: "event-busy"; size: 14; color: Theme.danger }
-        Glyph { visible: row.item.files; anchors.verticalCenter: parent.verticalCenter; name: "attach-file"; size: 14; color: Theme.faint }
-        Glyph { visible: row.item.code; anchors.verticalCenter: parent.verticalCenter; name: "schedule"; size: 14; color: Theme.faint }
+        Text { visible: !row.narrow && !row.app.opened && ["all", "search", "codes", "attention", "tag"].includes(row.app.kind); anchors.verticalCenter: parent.verticalCenter; text: row.item.place; textFormat: Text.PlainText; color: Theme.faint; font.pixelSize: Theme.px(11) }
+        Glyph { visible: row.item.expired; anchors.verticalCenter: parent.verticalCenter; name: "event-busy"; size: Theme.px(14); color: Theme.danger }
+        Glyph { visible: row.item.files; anchors.verticalCenter: parent.verticalCenter; name: "attach-file"; size: Theme.px(14); color: Theme.faint }
+        Glyph { visible: row.item.code; anchors.verticalCenter: parent.verticalCenter; name: "schedule"; size: Theme.px(14); color: Theme.faint }
     }
     Row {
         id: tools

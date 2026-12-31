@@ -7,7 +7,7 @@ Item {
     property int level: 0
     property int bits: 0
     property bool shown: bits > 0
-    implicitHeight: 16
+    implicitHeight: Theme.px(16)
     opacity: shown ? 1 : 0.4
     Accessible.role: Accessible.StaticText
     Accessible.name: words.text
@@ -26,5 +26,5 @@ Item {
             }
         }
     }
-    Text { id: words; anchors { right: parent.right; verticalCenter: parent.verticalCenter } text: bar.shown ? qsTr("%1, %2 bits").arg(Say.level(bar.level)).arg(bar.bits) : qsTr("No password"); color: bar.shown ? Say.tint(bar.level) : Theme.dim; font.pixelSize: 11 }
+    Text { id: words; anchors { right: parent.right; verticalCenter: parent.verticalCenter } text: bar.shown ? qsTr("%1, %2 bits").arg(Say.level(bar.level)).arg(bar.bits) : qsTr("No password"); color: bar.shown ? Say.tint(bar.level) : Theme.dim; font.pixelSize: Theme.px(11) }
 }

@@ -60,12 +60,12 @@ Rectangle {
         z: 1
         anchors { right: parent.right; rightMargin: 10; top: parent.top; topMargin: 10 }
         spacing: 4
-        PillButton { visible: !panel.it?.binned; height: 28; glyph: "edit"; text: qsTr("Edit"); onClicked: panel.edit() }
-        PillButton { visible: panel.it?.binned ?? false; height: 28; glyph: "restore-from-trash"; text: qsTr("Put back"); onClicked: panel.vault.putBack([panel.shownId]) }
+        PillButton { visible: !panel.it?.binned; height: Theme.px(28); glyph: "edit"; text: qsTr("Edit"); onClicked: panel.edit() }
+        PillButton { visible: panel.it?.binned ?? false; height: Theme.px(28); glyph: "restore-from-trash"; text: qsTr("Put back"); onClicked: panel.vault.putBack([panel.shownId]) }
         GlyphButton { glyph: "more-horiz"; label: qsTr("More"); onClicked: panel.app.menu(panel.it, mapToItem(null, 0, height + 2)) }
         GlyphButton { glyph: "close"; label: qsTr("Close"); onClicked: panel.app.open("") }
     }
-    Text { visible: !panel.editing; anchors { left: parent.left; leftMargin: 18; right: head.left; rightMargin: 8; verticalCenter: head.verticalCenter } elide: Text.ElideRight; text: panel.it?.place || (panel.it?.binned ? qsTr("Bin") : panel.vault.name); textFormat: Text.PlainText; color: Theme.dim; font.pixelSize: 12 }
+    Text { visible: !panel.editing; anchors { left: parent.left; leftMargin: 18; right: head.left; rightMargin: 8; verticalCenter: head.verticalCenter } elide: Text.ElideRight; text: panel.it?.place || (panel.it?.binned ? qsTr("Bin") : panel.vault.name); textFormat: Text.PlainText; color: Theme.dim; font.pixelSize: Theme.px(12) }
 
     Timer {
         id: clock
@@ -80,7 +80,7 @@ Rectangle {
         id: flick
         visible: !panel.editing && panel.it !== null
         acceptedButtons: Qt.NoButton
-        anchors { fill: parent; topMargin: 50; bottomMargin: 10; leftMargin: 8; rightMargin: 8 }
+        anchors { fill: parent; topMargin: 22 + Theme.px(28); bottomMargin: 10; leftMargin: 8; rightMargin: 8 }
         clip: true
         boundsBehavior: Flickable.StopAtBounds
         contentHeight: all.height + 10
@@ -90,16 +90,16 @@ Rectangle {
             spacing: 2
             Item {
                 width: parent.width
-                height: Math.max(48, name.height) + 14
-                Avatar { x: 12; size: 48; name: panel.it?.title ?? ""; image: panel.it?.image ?? ""; icon: panel.it?.icon ?? 0 }
+                height: Math.max(Theme.px(48), name.height) + 14
+                Avatar { x: 12; size: Theme.px(48); name: panel.it?.title ?? ""; image: panel.it?.image ?? ""; icon: panel.it?.icon ?? 0 }
                 Column {
                     id: name
-                    x: 74
-                    y: Math.max(0, (48 - height) / 2)
-                    width: parent.width - 84
+                    x: 26 + Theme.px(48)
+                    y: Math.max(0, (Theme.px(48) - height) / 2)
+                    width: parent.width - x - 10
                     spacing: 3
-                    Text { width: parent.width; wrapMode: Text.Wrap; maximumLineCount: 3; elide: Text.ElideRight; text: panel.it?.title || qsTr("Without a title"); textFormat: Text.PlainText; color: Theme.text; font.pixelSize: 19; font.weight: Font.DemiBold }
-                    Text { visible: text !== ""; width: parent.width; wrapMode: Text.Wrap; text: panel.it?.concern ?? ""; textFormat: Text.PlainText; color: Theme.warning; font.pixelSize: 12 }
+                    Text { width: parent.width; wrapMode: Text.Wrap; maximumLineCount: 3; elide: Text.ElideRight; text: panel.it?.title || qsTr("Without a title"); textFormat: Text.PlainText; color: Theme.text; font.pixelSize: Theme.px(19); font.weight: Font.DemiBold }
+                    Text { visible: text !== ""; width: parent.width; wrapMode: Text.Wrap; text: panel.it?.concern ?? ""; textFormat: Text.PlainText; color: Theme.warning; font.pixelSize: Theme.px(12) }
                 }
             }
             Field { visible: (panel.it?.username ?? "") !== ""; label: qsTr("Username"); value: panel.it?.username ?? ""; onCopied: panel.app.copy(panel.it, "UserName") }
@@ -114,13 +114,13 @@ Rectangle {
                     rightPadding: 6
                     spacing: 5
                     Rectangle { anchors.verticalCenter: parent.verticalCenter; width: 7; height: 7; radius: 3.5; antialiasing: true; color: force.color }
-                    Text { id: force; text: Say.level(panel.it?.level ?? 0); color: Say.tint(panel.it?.level ?? 0); font.pixelSize: 11 }
+                    Text { id: force; text: Say.level(panel.it?.level ?? 0); color: Say.tint(panel.it?.level ?? 0); font.pixelSize: Theme.px(11) }
                 }
             }
             Rectangle { // the one-time code
                 visible: panel.it?.hasCode ?? false
                 width: parent.width
-                height: 62
+                height: Theme.px(62)
                 radius: 13
                 color: touch.containsMouse ? Theme.hover : "transparent"
                 activeFocusOnTab: true
@@ -135,15 +135,15 @@ Rectangle {
                     x: 12
                     anchors.verticalCenter: parent.verticalCenter
                     spacing: 1
-                    Text { text: qsTr("One-time code"); color: Theme.dim; font.pixelSize: 11 }
-                    Text { text: clock.now.code ? Say.code(clock.now.code) : "—"; color: Theme.accent; font.pixelSize: 24; font.weight: Font.DemiBold; font.features: ({ "tnum": 1 }); Accessible.ignored: true }
+                    Text { text: qsTr("One-time code"); color: Theme.dim; font.pixelSize: Theme.px(11) }
+                    Text { text: clock.now.code ? Say.code(clock.now.code) : "—"; color: Theme.accent; font.pixelSize: Theme.px(24); font.weight: Font.DemiBold; font.features: ({ "tnum": 1 }); Accessible.ignored: true }
                 }
                 Row {
                     anchors { right: parent.right; rightMargin: 8; verticalCenter: parent.verticalCenter }
                     spacing: 6
-                    Text { anchors.verticalCenter: parent.verticalCenter; text: clock.now.left ?? ""; color: Theme.dim; font.pixelSize: 11; font.features: ({ "tnum": 1 }) }
+                    Text { anchors.verticalCenter: parent.verticalCenter; text: clock.now.left ?? ""; color: Theme.dim; font.pixelSize: Theme.px(11); font.features: ({ "tnum": 1 }) }
                     Ring { anchors.verticalCenter: parent.verticalCenter; share: (clock.now.left ?? 0) / (clock.now.step ?? 30); tint: (clock.now.left ?? 9) <= 5 ? Theme.warning : Theme.accent }
-                    GlyphButton { activeFocusOnTab: false; glyph: "content-copy"; size: 16; label: qsTr("Copy"); onClicked: panel.app.copy(panel.it, "code") }
+                    GlyphButton { activeFocusOnTab: false; glyph: "content-copy"; size: Theme.px(16); label: qsTr("Copy"); onClicked: panel.app.copy(panel.it, "code") }
                 }
             }
             Field { visible: (panel.it?.url ?? "") !== ""; label: qsTr("Website"); value: panel.it?.host ?? ""; link: panel.shownId !== "" && panel.vault.webAddress(panel.shownId) !== ""; onCopied: panel.app.copy(panel.it, "URL"); onFollowed: panel.app.follow(panel.shownId) }
@@ -157,8 +157,8 @@ Rectangle {
                 topPadding: 8
                 bottomPadding: 6
                 spacing: 5
-                Text { x: 12; text: qsTr("Notes"); color: Theme.dim; font.pixelSize: 11 }
-                TextEdit { x: 12; width: parent.width - 24; readOnly: true; selectByMouse: true; wrapMode: TextEdit.Wrap; textFormat: TextEdit.PlainText; text: panel.it?.notes ?? ""; color: Theme.text; selectionColor: Qt.alpha(Theme.accent, 0.5); font.pixelSize: 13 }
+                Text { x: 12; text: qsTr("Notes"); color: Theme.dim; font.pixelSize: Theme.px(11) }
+                TextEdit { x: 12; width: parent.width - 24; readOnly: true; selectByMouse: true; wrapMode: TextEdit.Wrap; textFormat: TextEdit.PlainText; text: panel.it?.notes ?? ""; color: Theme.text; selectionColor: Qt.alpha(Theme.accent, 0.5); font.pixelSize: Theme.px(13) }
             }
             Flow {
                 visible: (panel.it?.tags.length ?? 0) > 0 || (panel.it?.expires ?? "") !== ""
@@ -172,8 +172,8 @@ Rectangle {
             }
             Item { // the files
                 width: parent.width
-                height: 34
-                Text { x: 12; anchors { bottom: parent.bottom; bottomMargin: 7 } text: qsTr("Attachments"); color: Theme.dim; font.pixelSize: 11 }
+                height: Theme.px(34)
+                Text { x: 12; anchors { bottom: parent.bottom; bottomMargin: 7 } text: qsTr("Attachments"); color: Theme.dim; font.pixelSize: Theme.px(11) }
                 GlyphButton { visible: !panel.it?.binned; anchors { right: parent.right; rightMargin: 8; bottom: parent.bottom } glyph: "add"; label: qsTr("Attach a file"); onClicked: files.open() }
             }
             Repeater {
@@ -182,27 +182,27 @@ Rectangle {
                     id: file
                     required property var modelData
                     width: parent.width
-                    height: 38
+                    height: Theme.px(38)
                     radius: 11
                     color: over.hovered ? Theme.hover : "transparent"
                     HoverHandler { id: over }
-                    Glyph { x: 12; anchors.verticalCenter: parent.verticalCenter; name: "description"; size: 17; color: Theme.dim }
-                    Text { x: 38; width: parent.width - x - size.width - 78; anchors.verticalCenter: parent.verticalCenter; elide: Text.ElideMiddle; text: file.modelData.name; textFormat: Text.PlainText; color: Theme.text; font.pixelSize: 13 }
-                    Text { id: size; anchors { right: parent.right; rightMargin: 70; verticalCenter: parent.verticalCenter } text: file.modelData.size; color: Theme.dim; font.pixelSize: 11 }
+                    Glyph { x: 12; anchors.verticalCenter: parent.verticalCenter; name: "description"; size: Theme.px(17); color: Theme.dim }
+                    Text { x: 21 + Theme.px(17); width: parent.width - x - size.width - 22 - 2 * Theme.px(28); anchors.verticalCenter: parent.verticalCenter; elide: Text.ElideMiddle; text: file.modelData.name; textFormat: Text.PlainText; color: Theme.text; font.pixelSize: Theme.px(13) }
+                    Text { id: size; anchors { right: parent.right; rightMargin: 14 + 2 * Theme.px(28); verticalCenter: parent.verticalCenter } text: file.modelData.size; color: Theme.dim; font.pixelSize: Theme.px(11) }
                     Row {
                         anchors { right: parent.right; rightMargin: 8; verticalCenter: parent.verticalCenter }
                         GlyphButton { glyph: "download"; label: qsTr("Save a copy"); onClicked: { out.name = file.modelData.name; out.selectedFile = out.currentFolder + "/" + encodeURIComponent(file.modelData.name); out.open(); } }
-                        GlyphButton { visible: !panel.it?.binned; glyph: "close"; size: 15; label: qsTr("Remove"); onClicked: panel.app.detach(panel.shownId, file.modelData.name) }
+                        GlyphButton { visible: !panel.it?.binned; glyph: "close"; size: Theme.px(15); label: qsTr("Remove"); onClicked: panel.app.detach(panel.shownId, file.modelData.name) }
                     }
                 }
             }
-            Text { visible: (panel.it?.attachments.length ?? 0) === 0; x: 12; bottomPadding: 6; text: qsTr("None. Files can be dropped here."); color: Theme.faint; font.pixelSize: 12 }
+            Text { visible: (panel.it?.attachments.length ?? 0) === 0; x: 12; bottomPadding: 6; text: qsTr("None. Files can be dropped here."); color: Theme.faint; font.pixelSize: Theme.px(12) }
             Rectangle { // the history
                 id: before
                 readonly property int count: panel.it?.history.length ?? 0
                 visible: count > 0
                 width: parent.width
-                height: 38
+                height: Theme.px(38)
                 radius: 11
                 color: open.containsMouse ? Theme.hover : "transparent"
                 activeFocusOnTab: true
@@ -212,9 +212,9 @@ Rectangle {
                 Accessible.name: title.text
                 Accessible.onPressAction: panel.past = !panel.past
                 Keys.onReturnPressed: panel.past = !panel.past
-                Glyph { x: 12; anchors.verticalCenter: parent.verticalCenter; name: "history"; size: 17; color: Theme.dim }
-                Text { id: title; x: 38; anchors.verticalCenter: parent.verticalCenter; text: qsTr("Earlier versions: %1").arg(before.count); color: Theme.text; font.pixelSize: 13 }
-                Glyph { anchors { right: parent.right; rightMargin: 14; verticalCenter: parent.verticalCenter } name: "keyboard-arrow-down"; size: 17; color: Theme.dim; rotation: panel.past ? 180 : 0; Behavior on rotation { NumberAnimation { duration: Theme.calm; easing.type: Easing.OutCubic } } }
+                Glyph { x: 12; anchors.verticalCenter: parent.verticalCenter; name: "history"; size: Theme.px(17); color: Theme.dim }
+                Text { id: title; x: 21 + Theme.px(17); anchors.verticalCenter: parent.verticalCenter; text: qsTr("Earlier versions: %1").arg(before.count); color: Theme.text; font.pixelSize: Theme.px(13) }
+                Glyph { anchors { right: parent.right; rightMargin: 14; verticalCenter: parent.verticalCenter } name: "keyboard-arrow-down"; size: Theme.px(17); color: Theme.dim; rotation: panel.past ? 180 : 0; Behavior on rotation { NumberAnimation { duration: Theme.calm; easing.type: Easing.OutCubic } } }
                 MouseArea { id: open; anchors.fill: parent; hoverEnabled: true; onClicked: panel.past = !panel.past }
             }
             Repeater {
@@ -223,26 +223,26 @@ Rectangle {
                     id: version
                     required property var modelData
                     width: parent.width
-                    height: 44
+                    height: Theme.px(44)
                     radius: 11
                     color: near.hovered ? Theme.hover : "transparent"
                     HoverHandler { id: near }
                     Column {
-                        x: 38
-                        width: parent.width - 108
+                        x: 21 + Theme.px(17)
+                        width: parent.width - x - 14 - 2 * Theme.px(28)
                         anchors.verticalCenter: parent.verticalCenter
-                        Text { width: parent.width; elide: Text.ElideRight; text: Say.moment(version.modelData.date); color: Theme.text; font.pixelSize: 13 }
-                        Text { width: parent.width; elide: Text.ElideRight; text: version.modelData.changed; color: Theme.dim; font.pixelSize: 11 }
+                        Text { width: parent.width; elide: Text.ElideRight; text: Say.moment(version.modelData.date); color: Theme.text; font.pixelSize: Theme.px(13) }
+                        Text { width: parent.width; elide: Text.ElideRight; text: version.modelData.changed; color: Theme.dim; font.pixelSize: Theme.px(11) }
                     }
                     Row {
                         visible: !panel.it?.binned
                         anchors { right: parent.right; rightMargin: 8; verticalCenter: parent.verticalCenter }
                         GlyphButton { glyph: "undo"; label: qsTr("Go back to this one"); onClicked: { panel.vault.revert(panel.shownId, version.modelData.index); panel.app.toast(qsTr("Back to how it was on %1").arg(Say.day(version.modelData.date)), "history"); } }
-                        GlyphButton { glyph: "delete"; size: 15; label: qsTr("Delete this version"); onClicked: panel.app.forget(panel.shownId, version.modelData.index) }
+                        GlyphButton { glyph: "delete"; size: Theme.px(15); label: qsTr("Delete this version"); onClicked: panel.app.forget(panel.shownId, version.modelData.index) }
                     }
                 }
             }
-            Text { x: 12; topPadding: 10; width: parent.width - 24; wrapMode: Text.Wrap; text: panel.it ? qsTr("Changed on %1. Created on %2.").arg(Say.day(panel.it.modified)).arg(Say.day(panel.it.created)) : ""; color: Theme.faint; font.pixelSize: 11 }
+            Text { x: 12; topPadding: 10; width: parent.width - 24; wrapMode: Text.Wrap; text: panel.it ? qsTr("Changed on %1. Created on %2.").arg(Say.day(panel.it.modified)).arg(Say.day(panel.it.created)) : ""; color: Theme.faint; font.pixelSize: Theme.px(11) }
         }
     }
     Thumb { list: flick }

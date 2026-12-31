@@ -96,20 +96,20 @@ Item {
     }
     Keys.onEscapePressed: changed ? app.confirmDrop(cancel) : cancel()
 
-    component Name: Text { x: 4; topPadding: 4; color: Theme.dim; font.pixelSize: 11 }
+    component Name: Text { x: 4; topPadding: 4; color: Theme.dim; font.pixelSize: Theme.px(11) }
 
-    Text { anchors { left: parent.left; leftMargin: 18; verticalCenter: head.verticalCenter } text: editor.entry ? qsTr("Edit") : qsTr("New entry"); color: Theme.text; font.pixelSize: 14; font.weight: Font.DemiBold }
+    Text { anchors { left: parent.left; leftMargin: 18; verticalCenter: head.verticalCenter } text: editor.entry ? qsTr("Edit") : qsTr("New entry"); color: Theme.text; font.pixelSize: Theme.px(14); font.weight: Font.DemiBold }
     Row {
         id: head
         anchors { right: parent.right; rightMargin: 12; top: parent.top; topMargin: 10 }
         spacing: 6
-        PillButton { height: 28; text: qsTr("Cancel"); onClicked: editor.cancel() }
-        PillButton { height: 28; primary: true; glyph: "check"; text: qsTr("Save"); onClicked: editor.save() }
+        PillButton { height: Theme.px(28); text: qsTr("Cancel"); onClicked: editor.cancel() }
+        PillButton { height: Theme.px(28); primary: true; glyph: "check"; text: qsTr("Save"); onClicked: editor.save() }
     }
     Flickable {
         id: flick
         acceptedButtons: Qt.NoButton
-        anchors { fill: parent; topMargin: 50; bottomMargin: 10; leftMargin: 14; rightMargin: 14 }
+        anchors { fill: parent; topMargin: 22 + Theme.px(28); bottomMargin: 10; leftMargin: 14; rightMargin: 14 }
         clip: true
         boundsBehavior: Flickable.StopAtBounds
         contentHeight: all.height + 10
@@ -132,9 +132,9 @@ Item {
             SecretBox {
                 id: password
                 width: parent.width
-                room: 56
+                room: 2 * Theme.px(28)
                 onAccepted: editor.save()
-                GlyphButton { anchors { right: parent.right; rightMargin: 35; verticalCenter: parent.verticalCenter } glyph: "casino"; label: qsTr("Generate"); onClicked: editor.app.generate(editor.setPassword) }
+                GlyphButton { anchors { right: parent.right; rightMargin: 7 + Theme.px(28); verticalCenter: parent.verticalCenter } glyph: "casino"; label: qsTr("Generate"); onClicked: editor.app.generate(editor.setPassword) }
             }
             Strength { x: 4; width: parent.width - 8; level: editor.force.level; bits: editor.force.bits }
             Name { text: qsTr("Website") }
@@ -142,7 +142,7 @@ Item {
             Name { text: qsTr("One-time codes") }
             Chip { visible: editor.keepCode; glyph: "schedule"; set: true; tint: Theme.accent; text: qsTr("Configured"); removable: true; onRemoved: { editor.keepCode = false; code.input.forceActiveFocus(); } }
             SecretBox { id: code; visible: !editor.keepCode; width: parent.width; hint: qsTr("Secret or otpauth:// address"); onEdited: editor.problem = "" }
-            Text { visible: text !== ""; x: 4; width: parent.width - 8; wrapMode: Text.Wrap; text: editor.problem; textFormat: Text.PlainText; color: Theme.danger; font.pixelSize: 12 }
+            Text { visible: text !== ""; x: 4; width: parent.width - 8; wrapMode: Text.Wrap; text: editor.problem; textFormat: Text.PlainText; color: Theme.danger; font.pixelSize: Theme.px(12) }
             Name { text: qsTr("Notes") }
             TextArea { id: notes; width: parent.width; least: 74; most: 260; radius: 12; enterSends: false }
             Name { text: qsTr("Tags, with commas between them") }
@@ -163,17 +163,17 @@ Item {
                     width: all.width
                     topPadding: 8
                     spacing: 5
-                    TextBox { width: parent.width; atRight: false; room: 28; hint: qsTr("Name of the field"); input.text: one.model.name; onEdited: one.model.name = text; GlyphButton { anchors { right: parent.right; rightMargin: 7; verticalCenter: parent.verticalCenter } glyph: "close"; size: 15; label: qsTr("Remove"); onClicked: extra.remove(one.index) } }
+                    TextBox { width: parent.width; atRight: false; room: Theme.px(28); hint: qsTr("Name of the field"); input.text: one.model.name; onEdited: one.model.name = text; GlyphButton { anchors { right: parent.right; rightMargin: 7; verticalCenter: parent.verticalCenter } glyph: "close"; size: Theme.px(15); label: qsTr("Remove"); onClicked: extra.remove(one.index) } }
                     SecretBox {
                         width: parent.width
                         hint: one.model.known ? qsTr("Value") : "••••••••••••"
                         secret: one.model.hidden && !shown
                         input.text: one.model.value
-                        room: 56
+                        room: 2 * Theme.px(28)
                         eye: one.model.hidden
                         onShownChanged: if (shown && !one.model.known) { one.model.value = editor.vault.reveal(editor.entry, one.model.was, true); one.model.known = true; }
                         onEdited: { one.model.known = true; one.model.value = text; }
-                        GlyphButton { anchors { right: parent.right; rightMargin: one.model.hidden ? 35 : 7; verticalCenter: parent.verticalCenter } glyph: one.model.hidden ? "lock" : "lock-open"; active: one.model.hidden; size: 16; label: one.model.hidden ? qsTr("It is a secret") : qsTr("It isn't a secret"); onClicked: { if (!one.model.known) { one.model.value = editor.vault.reveal(editor.entry, one.model.was, true); one.model.known = true; } one.model.hidden = !one.model.hidden; } }
+                        GlyphButton { anchors { right: parent.right; rightMargin: one.model.hidden ? 7 + Theme.px(28) : 7; verticalCenter: parent.verticalCenter } glyph: one.model.hidden ? "lock" : "lock-open"; active: one.model.hidden; size: Theme.px(16); label: one.model.hidden ? qsTr("It is a secret") : qsTr("It isn't a secret"); onClicked: { if (!one.model.known) { one.model.value = editor.vault.reveal(editor.entry, one.model.was, true); one.model.known = true; } one.model.hidden = !one.model.hidden; } }
                     }
                 }
             }

@@ -8,8 +8,8 @@ Window {
     required property var clip
     required property var control
     readonly property bool filled: visibility === Window.Maximized || visibility === Window.FullScreen
-    readonly property bool compact: width < 700 // the groups and the open one take turns
-    readonly property int sideWidth: compact || !vault.open ? 0 : 226
+    readonly property bool compact: width < Theme.px(700) // the groups and the open one take turns
+    readonly property int sideWidth: compact || !vault.open ? 0 : Theme.px(226)
     readonly property bool sheetOpen: [ask, dates, generator, preferences, fresh, keys, picker].some(s => s.open)
     readonly property bool usable: vault.open && !sheetOpen
     readonly property bool creating: fresh.open
@@ -34,8 +34,8 @@ Window {
     title: "KeePass" // not the vault nor the entry: every program can read it
     width: 1080
     height: 720
-    minimumWidth: 380
-    minimumHeight: 480
+    minimumWidth: Math.max(380, Theme.px(380))
+    minimumHeight: Math.max(480, Math.min(Theme.px(480), Screen.desktopAvailableHeight * 0.9))
 
     function come(page, path) {
         show();
@@ -162,7 +162,6 @@ Window {
         dragged = null;
     }
 
-    Component.onCompleted: Theme.pace = control.pace
     onClosing: event => {
         if (ending)
             return;
@@ -247,7 +246,7 @@ Window {
                 window.startSystemMove();
         }
         onDoubleClicked: mouse => {
-            if (mouse.y < 48)
+            if (mouse.y < 18 + Theme.px(30))
                 window.filled ? window.showNormal() : window.showMaximized();
         }
     }
@@ -277,7 +276,7 @@ Window {
             enabled: !window.compact || !window.inside
             opacity: window.compact ? 1 - window.turned : 1
             x: window.compact ? -30 * window.turned : 0
-            width: window.compact ? parent.width : 226
+            width: window.compact ? parent.width : window.sideWidth
             height: parent.height
             app: window
         }
@@ -287,44 +286,44 @@ Window {
             enabled: !window.compact || window.inside
             opacity: window.compact ? window.turned : 1
             transform: Translate { x: window.compact ? 30 * (1 - window.turned) : 0 }
-            anchors { fill: parent; leftMargin: (window.compact ? 0 : 226) + (window.compact ? 12 : 18); rightMargin: window.compact ? 12 : 18; topMargin: 14; bottomMargin: 16 }
-            readonly property bool split: width >= 700 // room for the entry beside the list
+            anchors { fill: parent; leftMargin: window.sideWidth + (window.compact ? 12 : 18); rightMargin: window.compact ? 12 : 18; topMargin: 14; bottomMargin: 16 }
+            readonly property bool split: width >= Theme.px(700) // room for the entry beside the list
             readonly property bool showing: window.opened !== "" || details.editing
             property real reveal: showing ? 1 : 0 // of the open entry
             Behavior on reveal { NumberAnimation { duration: Theme.calm; easing.type: Easing.OutCubic } }
-            readonly property int whole: split ? Math.min(410, width * 0.5) : width
+            readonly property int whole: split ? Math.min(Theme.px(410), width * 0.5) : width
             readonly property int panel: whole * reveal
 
-            GlyphButton { visible: window.compact; x: 66; y: -6; width: 32; height: 32; size: 20; glyph: "arrow-back"; label: main.showing ? qsTr("Back") : qsTr("Groups"); onClicked: details.editing ? details.editor.changed ? window.confirmDrop(details.editor.cancel) : details.editor.cancel() : window.opened ? window.open("") : window.inside = false }
+            GlyphButton { visible: window.compact; x: 66; y: -6; width: Theme.px(32); height: width; size: Theme.px(20); glyph: "arrow-back"; label: main.showing ? qsTr("Back") : qsTr("Groups"); onClicked: details.editing ? details.editor.changed ? window.confirmDrop(details.editor.cancel) : details.editor.cancel() : window.opened ? window.open("") : window.inside = false }
             Row {
                 id: corner
                 anchors.right: parent.right
                 y: window.compact ? -5 : 1
                 spacing: 4
-                PillButton { visible: !window.compact; primary: true; height: 30; glyph: "add"; text: qsTr("New entry"); onClicked: window.add() }
-                GlyphButton { visible: window.compact; width: 30; height: 30; size: 20; glyph: "add"; label: qsTr("New entry"); onClicked: window.add() }
+                PillButton { visible: !window.compact; primary: true; height: Theme.px(30); glyph: "add"; text: qsTr("New entry"); onClicked: window.add() }
+                GlyphButton { visible: window.compact; width: Theme.px(30); height: width; size: Theme.px(20); glyph: "add"; label: qsTr("New entry"); onClicked: window.add() }
                 Item { visible: !window.compact; width: 4; height: 1 }
-                GlyphButton { width: 30; height: 30; glyph: "casino"; label: qsTr("Generate a password"); onClicked: window.generate(null) }
-                GlyphButton { width: 30; height: 30; glyph: "settings"; label: qsTr("Preferences"); onClicked: preferences.open = true }
+                GlyphButton { width: Theme.px(30); height: width; glyph: "casino"; label: qsTr("Generate a password"); onClicked: window.generate(null) }
+                GlyphButton { width: Theme.px(30); height: width; glyph: "settings"; label: qsTr("Preferences"); onClicked: preferences.open = true }
             }
             TextBox {
                 id: finder
                 visible: main.split || main.reveal < 1
                 opacity: main.split ? 1 : 1 - main.reveal
-                y: window.compact ? 34 : -3
-                width: window.compact ? parent.width : Math.min(420, parent.width - corner.width - 16)
-                height: 38
+                y: window.compact ? 4 + Theme.px(30) : -3
+                width: window.compact ? parent.width : Math.min(Theme.px(420), parent.width - corner.width - 16)
+                height: Theme.px(38)
                 atRight: false
                 hint: qsTr("Search")
-                input.leftPadding: 24
-                room: text ? 24 : 0
+                input.leftPadding: 8 + Theme.px(16)
+                room: text ? Theme.px(24) : 0
                 onEdited: list.currentIndex = 0
                 onAccepted: if (list.count) window.open(rows.at(Math.max(0, list.currentIndex)).id)
                 Keys.onDownPressed: { list.currentIndex = Math.min(list.count - 1, list.currentIndex + 1); }
                 Keys.onUpPressed: list.currentIndex = Math.max(0, list.currentIndex - 1)
                 Keys.onEscapePressed: { text = ""; list.forceActiveFocus(); }
-                Glyph { x: 12; anchors.verticalCenter: parent.verticalCenter; name: "search"; size: 16; color: Theme.dim }
-                GlyphButton { visible: finder.text !== ""; anchors { right: parent.right; rightMargin: 6; verticalCenter: parent.verticalCenter } width: 24; height: 24; size: 15; glyph: "close"; label: qsTr("Clear"); onClicked: { finder.text = ""; finder.input.forceActiveFocus(); } }
+                Glyph { x: 12; anchors.verticalCenter: parent.verticalCenter; name: "search"; size: Theme.px(16); color: Theme.dim }
+                GlyphButton { visible: finder.text !== ""; anchors { right: parent.right; rightMargin: 6; verticalCenter: parent.verticalCenter } width: Theme.px(24); height: width; size: Theme.px(15); glyph: "close"; label: qsTr("Clear"); onClicked: { finder.text = ""; finder.input.forceActiveFocus(); } }
             }
             Item {
                 id: sheetOfList
@@ -338,19 +337,19 @@ Window {
                     NumberAnimation { target: sheetOfList; property: "freshness"; from: 0.25; to: 1; duration: Theme.calm; easing.type: Easing.OutCubic }
                     NumberAnimation { target: slide; property: "y"; from: 10; to: 0; duration: Theme.calm; easing.type: Easing.OutCubic }
                 }
-                anchors { fill: parent; rightMargin: main.panel && main.split ? main.panel + 14 : 0; topMargin: window.compact ? 82 : 48 }
+                anchors { fill: parent; rightMargin: main.panel && main.split ? main.panel + 14 : 0; topMargin: window.compact ? 14 + Theme.px(30) + Theme.px(38) : 10 + Theme.px(38) }
                 Row {
                     x: 4
-                    height: 30
+                    height: Theme.px(30)
                     spacing: 9
-                    Text { anchors.verticalCenter: parent.verticalCenter; width: Math.min(implicitWidth, sheetOfList.width - 120); elide: Text.ElideRight; text: window.name; textFormat: Text.PlainText; color: Theme.text; font.pixelSize: 19; font.weight: Font.DemiBold }
-                    Text { anchors.verticalCenter: parent.verticalCenter; text: list.count || ""; color: Theme.faint; font.pixelSize: 15; font.weight: Font.DemiBold; font.features: ({ "tnum": 1 }) }
+                    Text { anchors.verticalCenter: parent.verticalCenter; width: Math.min(implicitWidth, sheetOfList.width - Theme.px(120)); elide: Text.ElideRight; text: window.name; textFormat: Text.PlainText; color: Theme.text; font.pixelSize: Theme.px(19); font.weight: Font.DemiBold }
+                    Text { anchors.verticalCenter: parent.verticalCenter; text: list.count || ""; color: Theme.faint; font.pixelSize: Theme.px(15); font.weight: Font.DemiBold; font.features: ({ "tnum": 1 }) }
                 }
                 GlyphButton { visible: window.kind === "group"; anchors.right: parent.right; y: 1; glyph: "more-horiz"; label: qsTr("More"); onClicked: window.groupMenu(window.vault.groups.find(g => g.id === window.key), mapToItem(null, 0, height + 2)) }
-                PillButton { visible: window.kind === "bin" && window.vault.counts.bin > 0; anchors.right: parent.right; y: 1; height: 28; text: qsTr("Empty the bin"); onClicked: ask.show(qsTr("Empty the bin?"), qsTr("What is there is deleted for good, with its history and its files."), qsTr("Delete"), () => { window.open(""); window.vault.emptyBin(); }) }
+                PillButton { visible: window.kind === "bin" && window.vault.counts.bin > 0; anchors.right: parent.right; y: 1; height: Theme.px(28); text: qsTr("Empty the bin"); onClicked: ask.show(qsTr("Empty the bin?"), qsTr("What is there is deleted for good, with its history and its files."), qsTr("Delete"), () => { window.open(""); window.vault.emptyBin(); }) }
                 ListView {
                     id: list
-                    anchors { fill: parent; topMargin: 38 }
+                    anchors { fill: parent; topMargin: 8 + Theme.px(30) }
                     acceptedButtons: Qt.NoButton // else a click while it still moves would only stop it
                     clip: true
                     boundsBehavior: Flickable.StopAtBounds
@@ -380,11 +379,11 @@ Window {
                 Column { // nothing here
                     visible: list.count === 0
                     anchors.horizontalCenter: parent.horizontalCenter
-                    y: Math.max(110, parent.height * 0.34)
-                    width: Math.min(300, parent.width - 30)
+                    y: Math.max(Theme.px(110), parent.height * 0.34)
+                    width: Math.min(Theme.px(300), parent.width - 30)
                     spacing: 10
-                    Glyph { anchors.horizontalCenter: parent.horizontalCenter; size: 40; name: ({ search: "search", codes: "schedule", attention: "shield", bin: "delete" })[window.kind] ?? "key"; color: Theme.faint }
-                    Text { width: parent.width; horizontalAlignment: Text.AlignHCenter; wrapMode: Text.Wrap; color: Theme.dim; font.pixelSize: 13; text: ({ search: qsTr("Nothing found"), codes: qsTr("Entries with one-time codes show up here."), attention: qsTr("All good: no weak, repeated or expired password."), bin: qsTr("The bin is empty") })[window.kind] ?? qsTr("No entries here yet") }
+                    Glyph { anchors.horizontalCenter: parent.horizontalCenter; size: Theme.px(40); name: ({ search: "search", codes: "schedule", attention: "shield", bin: "delete" })[window.kind] ?? "key"; color: Theme.faint }
+                    Text { width: parent.width; horizontalAlignment: Text.AlignHCenter; wrapMode: Text.Wrap; color: Theme.dim; font.pixelSize: Theme.px(13); text: ({ search: qsTr("Nothing found"), codes: qsTr("Entries with one-time codes show up here."), attention: qsTr("All good: no weak, repeated or expired password."), bin: qsTr("The bin is empty") })[window.kind] ?? qsTr("No entries here yet") }
                     PillButton { visible: ["all", "group"].includes(window.kind); anchors.horizontalCenter: parent.horizontalCenter; glyph: "add"; text: qsTr("New entry"); onClicked: window.add() }
                 }
             }
@@ -393,14 +392,14 @@ Window {
                 visible: main.reveal > 0
                 enabled: main.showing
                 opacity: main.reveal
-                anchors { top: parent.top; bottom: parent.bottom; topMargin: window.compact ? 34 : 48 }
+                anchors { top: parent.top; bottom: parent.bottom; topMargin: window.compact ? 4 + Theme.px(30) : 10 + Theme.px(38) }
                 x: main.width - width + 40 * (1 - main.reveal)
                 width: main.whole
                 app: window
             }
         }
     }
-    WindowButtons { x: 18; y: 17.5; window: window }
+    WindowButtons { x: 18; y: 2.5 + Theme.px(15); window: window }
 
     Rectangle { // the entry that follows the mouse
         id: ghost
@@ -410,19 +409,19 @@ Window {
         x: window.dragPoint.x - 24
         y: window.dragPoint.y - 18
         z: 40
-        width: Math.min(260, carried.implicitWidth + 52)
-        height: 38
+        width: Math.min(Theme.px(260), carried.implicitWidth + 28 + Theme.px(24))
+        height: Theme.px(38)
         radius: 13
         color: Theme.popup
         border.color: Theme.accent
         Drag.active: visible
         Drag.hotSpot: Qt.point(24, 18)
-        Avatar { x: 7; anchors.verticalCenter: parent.verticalCenter; size: 24; name: window.dragged?.title ?? ""; image: window.dragged?.image ?? ""; icon: window.dragged?.icon ?? 0 }
-        Text { id: carried; x: 40; width: parent.width - 52; anchors.verticalCenter: parent.verticalCenter; elide: Text.ElideRight; text: window.dragged?.title ?? ""; textFormat: Text.PlainText; color: Theme.text; font.pixelSize: 13 }
+        Avatar { x: 7; anchors.verticalCenter: parent.verticalCenter; size: Theme.px(24); name: window.dragged?.title ?? ""; image: window.dragged?.image ?? ""; icon: window.dragged?.icon ?? 0 }
+        Text { id: carried; x: 16 + Theme.px(24); width: parent.width - x - 12; anchors.verticalCenter: parent.verticalCenter; elide: Text.ElideRight; text: window.dragged?.title ?? ""; textFormat: Text.PlainText; color: Theme.text; font.pixelSize: Theme.px(13) }
     }
 
     ClipBar { id: copied; z: 31; clip: window.clip }
-    Toast { id: note; z: 30; lift: copied.shown ? 66 : 18 }
+    Toast { id: note; z: 30; lift: copied.shown ? 26 + Theme.px(40) : 18 }
     Generator { id: generator; app: window }
     DateSheet { id: dates }
     PreferencesSheet { id: preferences; app: window }
