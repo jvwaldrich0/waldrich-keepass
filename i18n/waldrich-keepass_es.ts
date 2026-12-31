@@ -365,6 +365,19 @@
     </message>
 </context>
 <context>
+    <name>Finder</name>
+    <message>
+        <location filename="../src/finder.cpp" line="12"/>
+        <source>Copy the password</source>
+        <translation>Copiar la contraseña</translation>
+    </message>
+    <message>
+        <location filename="../src/finder.cpp" line="12"/>
+        <source>Copy the user name</source>
+        <translation>Copiar el nombre de usuario</translation>
+    </message>
+</context>
+<context>
     <name>Generator</name>
     <message>
         <location filename="../qml/Generator.qml" line="17"/>
@@ -966,13 +979,13 @@
     </message>
     <message>
         <location filename="../qml/PreferencesSheet.qml" line="57"/>
-        <source>Search and copy from the island</source>
-        <translation>Buscar y copiar desde la isla</translation>
+        <source>Search and copy from the desktop</source>
+        <translation>Buscar y copiar desde el escritorio</translation>
     </message>
     <message>
         <location filename="../qml/PreferencesSheet.qml" line="57"/>
-        <source>While the vault is open. The island sees names, never passwords, but any other program of your session could ask for a copy the same way.</source>
-        <translation>Mientras la bóveda está abierta. La isla ve nombres, nunca contraseñas, pero cualquier otro programa de tu sesión podría pedir una copia igual.</translation>
+        <source>While the vault is open. Plasma&apos;s search and the island see names, never passwords, but any other program of your session could ask for a copy the same way.</source>
+        <translation>Mientras la bóveda está abierta. La búsqueda de Plasma y la isla ven nombres, nunca contraseñas, pero cualquier otro programa de tu sesión podría pedir una copia igual.</translation>
     </message>
     <message>
         <location filename="../qml/PreferencesSheet.qml" line="62"/>

@@ -1,0 +1,16 @@
+# The entries of the open vault in the search of the desktop: https://github.com/jvwaldrich0/waldrich/blob/main/docs/protocol.md
+[Desktop Entry]
+Type=Service
+Name=KeePass
+Comment=The entries of the open vault, by title or user name
+Comment[es]=Las entradas del almacén abierto, por título o usuario
+Comment[pt]=As entradas do cofre aberto, por título ou usuário
+Icon=@APP_ID@
+X-KDE-PluginInfo-Name=@APP_ID@
+X-KDE-PluginInfo-EnabledByDefault=true
+X-Plasma-API=DBus
+# with the star it is only asked while it runs, and never started
+X-Plasma-DBusRunner-Service=@APP_ID@*
+X-Plasma-DBusRunner-Path=/runner
+X-Plasma-Request-Actions-Once=true
+X-Plasma-Runner-Min-Letter-Count=2

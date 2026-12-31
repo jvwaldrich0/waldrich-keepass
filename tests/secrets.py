@@ -33,6 +33,12 @@ def ask(method, *arguments):
     return out.stdout + out.stderr
 
 
+def runner(method, *arguments):
+    """What the search of the desktop asks"""
+    out = subprocess.run(["gdbus", "call", "--session", "-d", ID, "-o", "/runner", "-m", f"org.kde.krunner1.{method}", *arguments], env=env, capture_output=True, text=True, timeout=10)
+    return out.stdout + out.stderr
+
+
 def until(what, seconds=15):
     end = time.time() + seconds
     while time.time() < end:
@@ -128,6 +134,9 @@ try:
     identity = "00000000-0000-0000-0000-000000000002"
     found = ask("Search", "sample")
     check("the island finds the entry", identity in found, found)
+    found = runner("Match", "sample")
+    check("the search of the desktop finds it", identity in found and "ana" in found, found)
+    check("but not by its secrets", all(identity not in runner("Match", word) for word in ("Canary", *(s[-4:] for s in (PASSWORD, NOTE, FIELD)))))
     check("the island can have it copied", "true" in ask("Copy", identity, "password"))
     time.sleep(0.5)
     check("it says until when", re.search(r"'left': <[1-5]>", ask("State")), ask("State"))
@@ -164,7 +173,7 @@ try:
     check("the clipboard is cleared, and it is said", until(lambda: (bus.flush() or "member=Cleared" in (work / "bus.log").read_text(errors="replace")), 10))
     ask("Lock")
     check("it locks", until(lambda: "'open': <false>" in ask("State")), ask("State"))
-    check("and then answers nothing", identity not in ask("Search", "sample") and "false" in ask("Copy", identity, "password"))
+    check("and then answers nothing", identity not in ask("Search", "sample") and "false" in ask("Copy", identity, "password") and identity not in runner("Match", "sample"))
 
     window.send_signal(signal.SIGTERM)
     window.wait(10)

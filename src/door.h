@@ -2,6 +2,7 @@
 #pragma once
 
 #include "app.h"
+#include "entries.h"
 
 #include <QVariantMap>
 
@@ -15,6 +16,9 @@ class Door : public QObject
 public:
     Door(Vault *vault, Clip *clip, App *app, QObject *parent = nullptr);
     bool claim(); // false when there is already one, or no bus
+    // For the search of the desktop. Nothing while the vault is locked or the person didn't allow it.
+    QList<Item> named(const QString &words) const; // by what Search shows
+    void reveal(const QString &id); // in the window
 
 public Q_SLOTS:
     Q_SCRIPTABLE QVariantMap State() const; // {open, allowed, name, left (seconds until the clipboard is cleared), seconds}

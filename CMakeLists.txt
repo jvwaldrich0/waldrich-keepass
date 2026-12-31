@@ -15,6 +15,7 @@ add_link_options(-Wl,-z,relro,-z,now)
 
 find_package(Qt6 6.9 REQUIRED COMPONENTS Concurrent DBus Quick Svg Widgets LinguistTools)
 find_package(Qt6 OPTIONAL_COMPONENTS Test)
+find_package(KF6Runner QUIET) # only for a test
 find_package(KF6Config REQUIRED)
 find_package(KF6WindowSystem REQUIRED)
 find_package(KF6GuiAddons REQUIRED)
@@ -27,7 +28,7 @@ set_source_files_properties(qml/Theme.qml qml/Say.qml PROPERTIES QT_QML_SINGLETO
 set(CORE src/vault.h src/vault.cpp src/entries.h src/entries.cpp src/clip.h src/clip.cpp src/guard.h src/guard.cpp src/app.h src/app.cpp src/door.h src/door.cpp)
 qt_add_executable(waldrich-keepass src/main.cpp)
 qt_add_qml_module(waldrich-keepass URI WaldrichKeepass
-    SOURCES ${CORE} src/desktop.h src/desktop.cpp src/frame.h src/frame.cpp src/mark.h src/mark.cpp
+    SOURCES ${CORE} src/answers.h src/answers.cpp src/finder.h src/finder.cpp src/desktop.h src/desktop.cpp src/frame.h src/frame.cpp src/mark.h src/mark.cpp
     QML_FILES ${QML_FILES})
 target_include_directories(waldrich-keepass PRIVATE src)
 target_compile_definitions(waldrich-keepass PRIVATE APP_ID="${APP_ID}" APP_VERSION="${PROJECT_VERSION}")
@@ -56,9 +57,19 @@ if(TARGET Qt6::Test)
     target_compile_options(tst_look PRIVATE -Wall -Wextra)
     target_link_libraries(tst_look PRIVATE Qt6::Gui Qt6::Qml Qt6::Test KF6::ConfigCore)
     add_test(NAME look COMMAND dbus-run-session -- $<TARGET_FILE:tst_look>) # on a bus of its own, away from the desktop
+    if(TARGET KF6::Runner)
+        qt_add_executable(tst_answers EXCLUDE_FROM_ALL tests/tst_answers.cpp ${CORE} src/answers.h src/answers.cpp src/finder.h src/finder.cpp)
+        target_include_directories(tst_answers PRIVATE src)
+        target_compile_options(tst_answers PRIVATE -Wall -Wextra)
+        target_compile_definitions(tst_answers PRIVATE APP_ID="${APP_ID}" APP_VERSION="${PROJECT_VERSION}" BUILD_DIR="${CMAKE_BINARY_DIR}")
+        target_link_libraries(tst_answers PRIVATE engine Qt6::DBus Qt6::Gui Qt6::Qml Qt6::Test KF6::GuiAddons KF6::Runner KF6::WindowSystem)
+        add_test(NAME answers COMMAND tst_answers)
+    endif()
 endif()
 
 configure_file(data/waldrich-keepass.desktop.in ${APP_ID}.desktop @ONLY)
+configure_file(data/krunner.desktop.in krunner/${APP_ID}.desktop @ONLY)
 install(TARGETS waldrich-keepass)
 install(FILES ${CMAKE_BINARY_DIR}/${APP_ID}.desktop DESTINATION ${CMAKE_INSTALL_DATADIR}/applications)
+install(FILES ${CMAKE_BINARY_DIR}/krunner/${APP_ID}.desktop DESTINATION ${CMAKE_INSTALL_DATADIR}/krunner/dbusplugins)
 install(FILES data/icon.svg DESTINATION ${CMAKE_INSTALL_DATADIR}/icons/hicolor/scalable/apps RENAME ${APP_ID}.svg)

@@ -61,7 +61,11 @@ The cryptography and the reading and writing of vaults are **not mine**: they ar
 
 ### Waldrich Island
 
-[Waldrich Island](https://github.com/jvwaldrich0/waldrich-island) can find an entry and have its password copied while the vault is open. The island only gets titles, usernames, sites and groups. It never gets the password: this program puts it in the clipboard. **It is off until you allow it in the preferences**, because any other program of your session could then ask for a copy the same way.
+[Waldrich Island](https://github.com/jvwaldrich0/waldrich-island) can find an entry and have its password copied while the vault is open. The island only gets titles, usernames, sites and groups. It never gets the password: this program puts it in the clipboard.
+
+With the same permission, Plasma's search and what else follows the [protocol of Waldrich](https://github.com/jvwaldrich0/waldrich/blob/main/docs/protocol.md) find the entries by title and user name, and show nothing else of them. Enter opens the entry here; the two actions copy the password or the user name, cleared as when you copy it here. A locked vault answers with nothing, and a search never starts this program or asks to open the vault. *System Settings → Search → Plasma Search* turns only this off.
+
+**It is off until you allow it in the preferences**, because any other program of your session could then ask for a copy the same way.
 
 ## Not here
 
@@ -108,7 +112,7 @@ Early, and developed on one machine: Arch Linux, Plasma 6.7, Qt 6.12. **Keep ano
 - The Passwords tab of Waldrich Island is in [a pull request](https://github.com/jvwaldrich0/waldrich-island/pull/49), not in a release yet. Tried with this program on X11 only.
 - Not tried: vaults on network drives, and files saved by KeePass 2 for Windows or by phone apps.
 
-The interface is in English, Portuguese and Spanish; the languages are in `i18n/`. To run the tests: `cmake --build build --target tst_vault && ctest --test-dir build`.
+The interface is in English, Portuguese and Spanish; the languages are in `i18n/`. To run the tests: `cmake --build build --target waldrich-keepass tst_vault tst_look tst_answers && ctest --test-dir build`. `tst_answers` is there when KRunner is.
 
 ## License
 

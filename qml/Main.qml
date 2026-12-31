@@ -41,6 +41,11 @@ Window {
         show();
         raise();
         requestActivate();
+        if (page === "entry") {
+            if (path)
+                open(path);
+            return;
+        }
         if (path) {
             if (vault.open && vault.path !== path)
                 vault.lock();

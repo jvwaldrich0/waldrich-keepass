@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 #include "app.h"
 #include "door.h"
+#include "finder.h"
 #include "guard.h"
 
 #include "core/Database.h"
@@ -77,6 +78,8 @@ int main(int argc, char *argv[])
     Clip clip;
     App control(&vault, &clip);
     Door door(&vault, &clip, &control);
+    Finder finder(&door);
+    Answers answers(&finder, QStringLiteral(APP_ID));
     if (!door.claim() && QDBusConnection::sessionBus().isConnected()) { // there is one window
         const QString name = QStringLiteral(APP_ID);
         auto call = QDBusMessage::createMethodCall(name, u"/Vault"_s, name, file.isEmpty() ? u"Show"_s : u"Open"_s);

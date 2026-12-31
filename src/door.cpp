@@ -2,7 +2,6 @@
 #include "door.h"
 
 #include "core/Entry.h"
-#include "entries.h"
 
 #include <QDBusConnection>
 #include <QJsonArray>
@@ -43,25 +42,39 @@ QVariantMap Door::State() const
     return {{u"open"_s, m_vault->isOpen()}, {u"allowed"_s, m_app->island()}, {u"name"_s, allowed() ? m_vault->name() : QString()}, {u"left"_s, m_clip->left()}, {u"seconds"_s, m_clip->seconds()}};
 }
 
+QList<Item> Door::named(const QString &words) const
+{
+    if (!allowed())
+        return {};
+    // only by what the answer shows: the search of the window also looks at notes and other fields, and would tell what they say
+    const auto asked = words.split(u' ', Qt::SkipEmptyParts);
+    QList<Item> found = Entries::items(m_vault, u"all"_s, {});
+    found.removeIf([&](const Item &item) {
+        const QString text = QStringList{item.title, item.username, item.host, item.place}.join(u'\n');
+        return !std::all_of(asked.begin(), asked.end(), [&](const QString &word) { return text.contains(word, Qt::CaseInsensitive); });
+    });
+    return found;
+}
+
+void Door::reveal(const QString &id)
+{
+    if (const Entry *entry = allowed() ? m_vault->find(id) : nullptr; entry && !Vault::inBin(entry))
+        Q_EMIT asked(u"entry"_s, id);
+}
+
 QString Door::Search(const QString &words) const
 {
     QJsonArray out;
     if (allowed()) {
-        const auto all = Entries::items(m_vault, u"all"_s, {});
+        const auto all = named(words);
         QList<Item> found;
-        const auto asked = words.split(u' ', Qt::SkipEmptyParts);
-        if (asked.isEmpty()) {
+        if (words.trimmed().isEmpty()) {
             for (const QString &id : m_last)
                 for (const Item &item : all)
                     if (item.id == id)
                         found << item;
         } else {
-            // only by what the answer shows: the search of the window also looks at notes and other fields, and would tell what they say
-            for (const Item &item : all) {
-                const QString text = QStringList{item.title, item.username, item.host, item.place}.join(u'\n');
-                if (std::all_of(asked.begin(), asked.end(), [&](const QString &word) { return text.contains(word, Qt::CaseInsensitive); }))
-                    found << item;
-            }
+            found = all;
         }
         for (const Item &item : found.first(qMin(found.size(), mostFound)))
             out << QJsonObject{{u"id"_s, item.id}, {u"title"_s, item.title}, {u"username"_s, item.username}, {u"place"_s, item.place}, {u"code"_s, item.code}, {u"password"_s, item.password}};
